@@ -1,24 +1,9 @@
 """Verify joins and search behavior against the unchanged instructor data."""
 import unittest
-import tempfile
-import os
-from pathlib import Path
-from unittest.mock import patch
-from app.models import initialize
 from app.search import search_hotels
 
 
 class SearchTests(unittest.TestCase):
-    def setUp(self):
-        self.temp = tempfile.TemporaryDirectory()
-        self.env = patch.dict(os.environ, QUIKTRIP_DB=str(Path(self.temp.name) / 'test.sqlite3'))
-        self.env.start()
-        initialize()
-
-    def tearDown(self):
-        self.env.stop()
-        self.temp.cleanup()
-
     def test_supplied_searches(self):
         for term, hotel_id, expected in [
             ('Harbor Lantern Hotel', 'H001', ['T001', 'T009']),
