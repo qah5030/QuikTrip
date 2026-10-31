@@ -89,6 +89,55 @@ Services remain running. Stop this verification's services using Ctrl+C in their
 
 Files changed by this verification: report.md Verification section and handoffs/current.md; new frontend/package-lock.json. Generated local environment/build/database artifacts are listed above. Application source, manifests, supplied CSVs, and unrelated documentation were preserved. Existing report sections below retain their historical wording; where they describe earlier unverified work or the old folder name, the observed state in this Verification section supersedes those earlier status statements.
 
+### User-provided demonstration recording
+
+The user supplied a 49.2567-second recording of Chrome at localhost:5173 on October 31, 2026, under the assignment's three-minute limit. The original MOV was copied unchanged to docs/videos/part2-demo.mov. macOS AVFoundation measured duration and extracted frames every five seconds; the agent visually reviewed those ten sampled frames. This is sampled user-recorded evidence, not agent-controlled browser execution or a claim to have inspected every frame/audio.
+
+[Part 2 demo video — 49.26 seconds](https://github.com/qah5030/QuikTrip/blob/main/docs/videos/part2-demo.mov) (link becomes available after commit/push; instructor access remains to be checked).
+
+| Sample time | Observed result | Scope/limit |
+| --- | --- | --- |
+| 5 seconds | Harbor Lantern search displays H001 and trips T001/T009 | User-recorded search evidence |
+| 10 seconds | UI displays “Booking deleted”; history shows the earlier cancelled T001 test booking | Deleted ID and before/after transition not established by sampled frames |
+| 15 seconds | “Simulated booking B2ec7cf24a92f4224a4670da04f2fbbeb created”; U006 history displays that T009 booking confirmed | New booking creation/read visible |
+| 30 seconds | UI displays “Booking cancelled and kept in history” | Cancellation feedback visible |
+| 40–45 seconds | Same B2ec7cf24a92f4224a4670da04f2fbbeb row is cancelled in U006 history | Retained cancellation visible |
+| 25 seconds | Default U001 selection and cleared search appear | Consistent with reload, but sampled frames alone do not prove browser refresh or backend/frontend restart |
+
+![Frame extracted at 15 seconds: new confirmed booking](https://github.com/qah5030/QuikTrip/blob/main/docs/screenshots/part2-created.png?raw=true)
+
+![Frame extracted at 45 seconds: same booking cancelled](https://github.com/qah5030/QuikTrip/blob/main/docs/screenshots/part2-cancelled.png?raw=true)
+
+![Frame extracted at 10 seconds: booking deletion notice](https://github.com/qah5030/QuikTrip/blob/main/docs/screenshots/part2-deletion-notice.png?raw=true)
+
+These are actual extracted video frames, not separately captured screenshots. Earlier NOT VERIFIED IN BROWSER statements describe the agent's automated-browser limitation at the time; user-recorded search/create/read/cancel evidence now supplements them. Earlier live API and SQLite restart checks remain valid as separate evidence. A clearly identified separate booking's UI deletion and user-visible persistence after an actual frontend/backend restart still require stronger browser evidence. Nothing was deleted or changed in the database while inspecting the recording. The new video and frame links are not yet published.
+
+### Follow-up browser recording and actual restart
+
+The user supplied a second recording lasting 74.96 seconds (also under three minutes), saved unchanged as docs/videos/part2-persistence-followup.mov. AVFoundation extracted five-second sample frames; the agent inspected frames at 0, 5, 10, 15, 20, 25, 30, 45, 60, and 70 seconds. No claim is made about inspection of every intervening frame or audio.
+
+[Follow-up video: new booking deletion and restart persistence](https://github.com/qah5030/QuikTrip/blob/main/docs/videos/part2-persistence-followup.mov). Both video/image URLs in this addition require commit/push before instructor access can be checked.
+
+| Evidence | Expected | Observed |
+| --- | --- | --- |
+| Follow-up 10-second frame | New separate booking appears confirmed | U006/T009 booking B1af1cad7131c416facf916e34c4f09ee shown confirmed with creation notice |
+| Follow-up 15-second frame | Deleted new booking absent; earlier cancelled rows remain | New ID absent from displayed U006 history; B2ec7cf24a92f4224a4670da04f2fbbeb and B8854cb020e2648b490a01cb8e5dbaa7b remain cancelled |
+| Server log before restart | Delete exact new test ID succeeds | DELETE /api/bookings/B1af1cad7131c416facf916e34c4f09ee returned 204; later U006 history returned 200 |
+| Follow-up 25-second frame | Page reset after browser reload | Default U001 and cleared search visible; this sample shows reset state, not the precise reload gesture |
+| Follow-up 30–45 seconds and tool records | Actual backend/frontend restart using same database | Recording shows restart request; agent stopped both owned sessions and restarted Uvicorn and Vite successfully; startup complete on port 8000 and Vite ready on 5173 at approximately 3:45:53 AM |
+| Follow-up 60–70 seconds | App reload and U006 history preserve cancellation/deletion | Default U001 visible at 60 seconds, U006 reselected by 70 seconds; two earlier cancelled IDs visible, new deleted ID absent |
+| Read-only SQLite after restart | Cancelled stays persist, deleted new ID absent, seeds unchanged | B2ec7cf24a92f4224a4670da04f2fbbeb cancelled; B1af1cad7131c416facf916e34c4f09ee absent; all seed rows equal original CSV dictionaries; foreign_key_check empty |
+
+Current totals after user demonstrations: hotels 8, trips 12, users 6, bookings 8. All six original seed bookings B001–B006 retain their supplied values; the two extra bookings are cancelled demonstration records. This supersedes the earlier seven-booking count, which was accurate at the earlier API-only verification. No seed duplication or reset was detected. No database rows were edited during video inspection or corroboration.
+
+![Follow-up frame at 10 seconds: separate new booking confirmed](https://github.com/qah5030/QuikTrip/blob/main/docs/screenshots/part2-followup-created.png?raw=true)
+
+![Follow-up frame at 15 seconds: deleted ID absent and cancellations retained](https://github.com/qah5030/QuikTrip/blob/main/docs/screenshots/part2-followup-deleted.png?raw=true)
+
+![Follow-up frame at 70 seconds: U006 history after actual restart](https://github.com/qah5030/QuikTrip/blob/main/docs/screenshots/part2-after-restart.png?raw=true)
+
+The two recordings together provide user-recorded create/read/cancel/delete and post-restart UI evidence. Agent-driven browser automation remained unavailable. Actual restart is established by the agent's process outputs and the recording's request/result sequence, rather than inferred solely from frontend state. Cancellation uses the application's exact status spelling cancelled. The app and seed/user data were preserved; no automatic cleanup was performed.
+
 ## Project context and next steps
 
 Part 2 persistent booking CRUD is implemented with Part 1 search preserved. No optional bonus was added. Changes are not yet validated in a running FastAPI/Vue environment. Next: authorize/setup dependencies using README, run npm run build, execute the live UI and server-restart steps above, capture the three screenshots, and compare against any additional rubric. Node 25.6.0 is installed whereas README recommends Node 22 LTS; build compatibility remains unverified.
