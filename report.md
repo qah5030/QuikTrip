@@ -2,9 +2,9 @@
 
 ## Repository and commit
 
-Continued the existing reviewed Part 1 implementation in `/Users/queronhopejr/Documents/Organized Files/Classes/IST 402/Quik-Trip`. Inspected AGENTS.md, README, source/configuration, Part 1 tests/report, data-pack guide, and all four CSV headers and records before changing code. No separate full instructor rubric was present; the user's Part 2 requirements govern scope. The pack guide is supporting material, not independent authorization for unrelated work.
+Repository: [qah5030/QuikTrip](https://github.com/qah5030/QuikTrip). Reviewed Part 2 code and evidence commit: [0db27491a939a52d2326d2e74ae5e5d989626ba0](https://github.com/qah5030/QuikTrip/commit/0db27491a939a52d2326d2e74ae5e5d989626ba0). Local main matches origin/main at this commit during this wording review. This report correction follows that evidence commit.
 
-Git status/remotes report “not a git repository.” No repository URL or commit hash is available or fabricated. Nothing was initialized, committed, pushed, merged, or submitted. Physical root remains Quik-Trip; active app name is QuikTrip. Part 1 report is preserved at docs/part1-report.md.
+The workspace is named QuikTrip. Vue frontend/ and Python FastAPI backend/ remain separate. Git was initialized after both parts were implemented; there is no original historical Part 1-only checkpoint. The separately published part1-reconstructed branch is explicitly a later reconstruction, not an original checkpoint. The Part 1 submission report is at submissions/part1/report.md. Part 2 was not originally developed on a feature branch; that workflow requirement was not met retroactively.
 
 ## Implementation
 
@@ -22,7 +22,7 @@ Added: `backend/app/models.py`, `backend/app/controllers.py`, `backend/tests/tes
 
 ## Verification
 
-Executed verification on October 31, 2026 in the existing renamed `QuikTrip` workspace. No SQLite file existed before startup, so FastAPI performed its first normal seed into `backend/data/quiktrip.sqlite3`. No existing database was removed or reset. No source fixes or dependency-version changes were needed. Git still reports “not a git repository”; no URL or commit hash is available.
+Executed verification on October 31, 2026 in the existing renamed `QuikTrip` workspace. No SQLite file existed before startup, so FastAPI performed its first normal seed into `backend/data/quiktrip.sqlite3`. No existing database was removed or reset. No source fixes or dependency-version changes were needed. Git was subsequently initialized and the code/evidence committed; see Repository and commit above.
 
 ### Installs and checks
 
@@ -42,7 +42,7 @@ No lockfile existed initially. npm created `frontend/package-lock.json`; no exis
 
 Backend command: `.venv/bin/python -m uvicorn app.main:app --reload --host 127.0.0.1 --port 8000` from backend/. Frontend command: `npm run dev` from frontend/. Actual URLs: http://127.0.0.1:8000 and http://localhost:5173/. Both services started successfully, were stopped, then restarted using the same commands and database. They were left running after verification.
 
-Browser tool attempted: `mcp__cua_repl`, `cua.getState()`, then runtime reset and retry. Both attempts failed before browser control with “failed to start Node runtime: No such file or directory (os error 2).” Therefore UI interactions, browser loading/rendering, browser refresh, and screenshots are **NOT VERIFIED IN BROWSER**. HTTP responses alone are not treated as browser evidence.
+Browser tool attempted: `mcp__cua_repl`, `cua.getState()`, then runtime reset and retry. Both attempts failed before browser control with “failed to start Node runtime: No such file or directory (os error 2).” Agent-controlled UI interactions were therefore NOT RUN. The user-provided recordings and extracted frames documented below supply separate browser evidence. HTTP responses alone are not treated as browser evidence.
 
 HTTP requests used Python urllib through `http://localhost:5173/api/...`, exercising the configured Vite-to-FastAPI proxy. The Vite root returned HTTP 200 HTML containing QuikTrip, and proxied health returned HTTP 200 with status ok. This verifies serving/proxying, not rendered Vue behavior.
 
@@ -75,25 +75,17 @@ Deleted second test booking: `Bf5e78f73229c47639b55a18642527302`.
 
 After restart counts: hotels 8, trips 12, users 6, bookings 7. All six original booking IDs and every original field remain unchanged. The extra row is the retained cancelled test booking, not a duplicated seed. Only the second newly created test booking was deleted. The first test booking remains deliberately; it was not silently cleaned up. Direct read-only SQLite queries corroborated API results, independent of frontend state/cache.
 
-### Remaining browser steps and screenshots
+### Evidence status
 
-1. Open http://localhost:5173/; choose Demo Traveler 6 (U006). Confirm the retained test ID above is cancelled and the deleted ID absent. Search Harbor Lantern Hotel and verify T001/T009 rows.
-2. For actual UI CRUD evidence, click Book demo stay for T001, record the fresh ID, and verify confirmed history. Click Cancel on this new ID and verify the row stays cancelled. Create a separate new booking, record it, then Delete only that new booking and confirm it disappears. Never mutate B001–B006 or any unrelated booking.
-3. Refresh the browser, reselect U006, and verify those states. Restart both servers against the same database, reload/reselect U006, and verify again. Do not delete/reset the database.
+The recordings and six extracted UI frames below document user-operated booking actions and post-restart history. They replace the earlier screenshot placeholders. The agent did not operate the browser or inspect every video frame/audio. The precise browser-refresh gesture was not established by the sampled frames; reset state and post-restart history were visible.
 
-- [UI screenshot placeholder 1: user creates a booking and confirmed history shows its new ID]
-- [UI screenshot placeholder 2: user cancels that booking and the same ID remains cancelled]
-- [UI screenshot placeholder 3: user deletes a separate test booking and resulting history shows it absent]
-
-Services remain running. Stop this verification's services using Ctrl+C in their attached terminal sessions, or ask the agent to stop them (backend session 21322, frontend session 54517). Do not terminate unrelated processes.
-
-Files changed by this verification: report.md Verification section and handoffs/current.md; new frontend/package-lock.json. Generated local environment/build/database artifacts are listed above. Application source, manifests, supplied CSVs, and unrelated documentation were preserved. Existing report sections below retain their historical wording; where they describe earlier unverified work or the old folder name, the observed state in this Verification section supersedes those earlier status statements.
+Both Part 2 servers were restarted during verification using the documented commands. Last recorded sessions were backend 83346 and frontend 99973; their present running state has not been rechecked in this wording review. Stop the corresponding server terminals with Ctrl+C. Preserve the SQLite database and retained demonstration bookings.
 
 ### User-provided demonstration recording
 
 The user supplied a 49.2567-second recording of Chrome at localhost:5173 on October 31, 2026, under the assignment's three-minute limit. The original MOV was copied unchanged to docs/videos/part2-demo.mov. macOS AVFoundation measured duration and extracted frames every five seconds; the agent visually reviewed those ten sampled frames. This is sampled user-recorded evidence, not agent-controlled browser execution or a claim to have inspected every frame/audio.
 
-[Part 2 demo video — 49.26 seconds](https://github.com/qah5030/QuikTrip/blob/main/docs/videos/part2-demo.mov) (link becomes available after commit/push; instructor access remains to be checked).
+[Part 2 demo video — 49.26 seconds](https://github.com/qah5030/QuikTrip/blob/main/docs/videos/part2-demo.mov) (included in the evidence commit; instructor access remains to be checked).
 
 | Sample time | Observed result | Scope/limit |
 | --- | --- | --- |
@@ -110,13 +102,13 @@ The user supplied a 49.2567-second recording of Chrome at localhost:5173 on Octo
 
 ![Frame extracted at 10 seconds: booking deletion notice](https://github.com/qah5030/QuikTrip/blob/main/docs/screenshots/part2-deletion-notice.png?raw=true)
 
-These are actual extracted video frames, not separately captured screenshots. Earlier NOT VERIFIED IN BROWSER statements describe the agent's automated-browser limitation at the time; user-recorded search/create/read/cancel evidence now supplements them. Earlier live API and SQLite restart checks remain valid as separate evidence. A clearly identified separate booking's UI deletion and user-visible persistence after an actual frontend/backend restart still require stronger browser evidence. Nothing was deleted or changed in the database while inspecting the recording. The new video and frame links are not yet published.
+These are actual extracted video frames, not separately captured screenshots. Earlier NOT VERIFIED IN BROWSER statements describe the agent's automated-browser limitation at the time; user-recorded search/create/read/cancel evidence now supplements them. Earlier live API and SQLite restart checks remain valid as separate evidence. The follow-up recording below supplies the identified separate booking deletion and post-restart evidence. Nothing was deleted or changed in the database while inspecting the recording. The video and frames are included in the evidence commit above.
 
 ### Follow-up browser recording and actual restart
 
 The user supplied a second recording lasting 74.96 seconds (also under three minutes), saved unchanged as docs/videos/part2-persistence-followup.mov. AVFoundation extracted five-second sample frames; the agent inspected frames at 0, 5, 10, 15, 20, 25, 30, 45, 60, and 70 seconds. No claim is made about inspection of every intervening frame or audio.
 
-[Follow-up video: new booking deletion and restart persistence](https://github.com/qah5030/QuikTrip/blob/main/docs/videos/part2-persistence-followup.mov). Both video/image URLs in this addition require commit/push before instructor access can be checked.
+[Follow-up video: new booking deletion and restart persistence](https://github.com/qah5030/QuikTrip/blob/main/docs/videos/part2-persistence-followup.mov). Both recordings and their extracted frames are included in the evidence commit; instructor access has not been independently checked.
 
 | Evidence | Expected | Observed |
 | --- | --- | --- |
@@ -140,6 +132,10 @@ The two recordings together provide user-recorded create/read/cancel/delete and 
 
 ## Project context and next steps
 
-Part 2 persistent booking CRUD is implemented with Part 1 search preserved. No optional bonus was added. Changes are not yet validated in a running FastAPI/Vue environment. Next: authorize/setup dependencies using README, run npm run build, execute the live UI and server-restart steps above, capture the three screenshots, and compare against any additional rubric. Node 25.6.0 is installed whereas README recommends Node 22 LTS; build compatibility remains unverified.
+Part 2 persistent booking CRUD is implemented with Part 1 search preserved. The production build, ten model/search tests, live API CRUD, and SQLite restart checks passed as detailed above. User recordings supply separate UI evidence. Node 25.6.0 was used successfully for the recorded build; README recommends Node 22 LTS. No optional bonus was added.
 
-Keep the SQLite file across restarts; deleting it discards changes and causes a fresh seed. Default file is backend/data/quiktrip.sqlite3, ignored by Git. QUIKTRIP_DB can select another persistent file. No automatic schema migration, pagination, authentication, or user/hotel/trip administration UI is included. Demo traveler selection is not security. Newly created booked_on uses the server's local date. Root-folder rename to QuikTrip remains outstanding and needs coordinated parent-directory access. No push, merge, or submission without user approval.
+Project context: [README](https://github.com/qah5030/QuikTrip/blob/main/README.md), [AGENTS.md](https://github.com/qah5030/QuikTrip/blob/main/AGENTS.md), [design note](https://github.com/qah5030/QuikTrip/blob/main/docs/design.md), [selected prompt](https://github.com/qah5030/QuikTrip/blob/main/prompts/part2.md), and [current handoff](https://github.com/qah5030/QuikTrip/blob/main/handoffs/current.md).
+
+Keep backend/data/quiktrip.sqlite3 across restarts; it is ignored by Git. QUIKTRIP_DB can select another persistent file. No automatic schema migration, pagination, authentication, or user/hotel/trip administration UI is included. Demo traveler selection is not security. New booked_on values use the server's local date.
+
+Next: commit/push this wording correction, verify instructor access to the repository and linked videos/images, review the report, and upload this report.md to Part 2 submission. No Canvas submission has been performed. Discuss the missing original Part 1 checkpoint and Part 2 feature-branch workflow with the instructor; the reconstruction does not establish historical compliance.
