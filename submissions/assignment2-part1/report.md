@@ -4,7 +4,7 @@
 
 ## Project access and setup
 
-Repository: [qah5030/QuikTrip](https://github.com/qah5030/QuikTrip). **Assessed application commit: [09025c4e3f774d23492a82d1bb3ee429243d6bdb](https://github.com/qah5030/QuikTrip/commit/09025c4e3f774d23492a82d1bb3ee429243d6bdb).** The following report-only commit documents this application checkpoint; no application behavior changed in that report commit.
+Repository: [qah5030/QuikTrip](https://github.com/qah5030/QuikTrip). **Assessed application commit: [09025c4e3f774d23492a82d1bb3ee429243d6bdb](https://github.com/qah5030/QuikTrip/commit/09025c4e3f774d23492a82d1bb3ee429243d6bdb).** Subsequent report-only commits document this application checkpoint; no application behavior changed in those report commits. **Repository visibility is private. The instructor must already have collaborator access, or the student must grant access before submission.** Instructor access was not independently verified.
 
 The separate `frontend/` Vue app and `backend/` FastAPI/SQLite app continue the existing classroom project. Original sample records, hotel-name search, and simulated booking history remain available. Previous reports and videos concern the earlier assignment and are not evidence of this new live feature.
 
