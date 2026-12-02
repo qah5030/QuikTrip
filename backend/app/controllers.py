@@ -53,3 +53,12 @@ def update(booking_id: str, request: BookingUpdate):
 def delete(booking_id: str):
     models.delete_booking(booking_id)
     return Response(status_code=204)
+
+
+@router.get('/discovery')
+def discovery(zip: str = ''):
+    from . import discovery as places
+    try:
+        return places.search(zip)
+    except places.DiscoveryError as error:
+        raise HTTPException(error.status, {'code': error.code, 'message': error.message}) from None

@@ -18,3 +18,22 @@ th { background: #e8eef4; }
 select { font: inherit; padding: .65rem; max-width: 100%; }
 section { margin: 2rem 0; }
 .actions button { margin: .25rem; }
+
+.discovery { padding: 1.5rem; border: 1px solid #cfdae4; border-radius: 16px; background: white; }
+.discovery h2 { font-size: clamp(1.6rem, 4vw, 2.3rem); margin: .3rem 0; line-height: 1.2; }
+.eyebrow { color: #275c70; font-size: .8rem; font-weight: 750; letter-spacing: .12em; }
+.discovery form { align-items: end; margin: 1.5rem 0 .5rem; }
+.discovery label { display: block; font-weight: 650; margin-bottom: .35rem; }
+.discovery-error { background: #fff1eb; color: #872a14; border-left: 4px solid #a53d1f; padding: 1rem; }
+.discovery-layout { display: grid; grid-template-columns: minmax(230px, 2fr) minmax(0, 3fr); gap: 1.25rem; margin: 1rem 0; }
+.discovery-map { height: 440px; border-radius: 10px; z-index: 0; background: #e7edef; }
+.hotel-list { margin: 0; padding: 0; list-style: none; max-height: 440px; overflow: auto; }
+.hotel-list:empty { display: none; }
+.discovery-layout:has(.hotel-list:empty) { grid-template-columns: 1fr; }
+.hotel-list li { margin-bottom: .75rem; border-radius: 8px; border: 2px solid #e0e7ed; }
+.hotel-list li.selected { border-color: #184f85; background: #edf6ff; }
+.hotel-list button { background: transparent; color: #202d3a; text-align: left; border: 0; width: 100%; padding: 1rem; }
+.hotel-list span, .hotel-list small { display: block; margin-top: .4rem; }
+.hotel-marker span { display: grid; place-items: center; width: 32px; height: 32px; border: 2px solid white; border-radius: 50%; background: #184f85; color: white; box-shadow: 0 1px 5px #263e5480; font: bold 13px system-ui; }
+@media (max-width: 700px) { .discovery-layout { grid-template-columns: 1fr; } .discovery { padding: 1rem; } .hotel-list { max-height: 320px; } .discovery-map { height: 350px; } }
+.selected-marker span { background: #9a3c17; outline: 3px solid #f5c67a; }

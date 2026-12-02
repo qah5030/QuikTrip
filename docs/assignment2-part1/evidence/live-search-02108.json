@@ -1,0 +1,415 @@
+{
+  "provider": "Geoapify",
+  "center": {
+    "zip": "02108",
+    "latitude": 42.357585237,
+    "longitude": -71.06593173,
+    "label": "Beacon Hill, Boston, MA 02108, United States of America"
+  },
+  "radius_m": 5000,
+  "limit": 50,
+  "limit_reached": true,
+  "omitted_count": 0,
+  "hotels": [
+    {
+      "place_id": "513535bf5076c451c059c59e8724c42d4540f00103f901e9a7ba0701000000",
+      "name": "Hotel name unavailable",
+      "address": "16 Cedar Lane Way, Boston, MA 02108, United States of America",
+      "latitude": 42.3575483,
+      "longitude": -71.0697214,
+      "distance_m": 311
+    },
+    {
+      "place_id": "51bfffa03ffec351c059543a58ffe72d4540f00103f90135802ef600000000920318436875726368696c6c20617420426f73746f6e2056696577",
+      "name": "Churchill at Boston View",
+      "address": "Churchill at Boston View, 130,140 Bowdoin Street, Boston, MA 02108, United States of America",
+      "latitude": 42.3586425,
+      "longitude": -71.0623931,
+      "distance_m": 314
+    },
+    {
+      "place_id": "5188d48d3275c451c059168dcc63af2d4540f00102f901dbb731180000000092031c426561636f6e2048696c6c20486f74656c20616e642042697374726f",
+      "name": "Beacon Hill Hotel and Bistro",
+      "address": "Beacon Hill Hotel and Bistro, 25-29 Charles Street, Boston, MA 02114, United States of America",
+      "latitude": 42.35691497314308,
+      "longitude": -71.06965316629987,
+      "distance_m": 315
+    },
+    {
+      "place_id": "517ce184f8f6c351c0598e29b39cdf2d4540f00103f90134802ef600000000920309585620426561636f6e",
+      "name": "XV Beacon",
+      "address": "XV Beacon, 15 Beacon Street, Boston, MA 02108, United States of America",
+      "latitude": 42.3583866,
+      "longitude": -71.0619489,
+      "distance_m": 339
+    },
+    {
+      "place_id": "5101f8a75489c451c0592c859be7e32d4540f00103f90108b3cc2f0300000092030f4a2e204d696c6c657220466c617473",
+      "name": "J. Miller Flats",
+      "address": "J. Miller Flats, 94 Charles Street, Boston, MA 02114, United States of America",
+      "latitude": 42.3585176,
+      "longitude": -71.070882,
+      "distance_m": 420
+    },
+    {
+      "place_id": "51fd063763e2c351c0592eb022febc2d4540f00103f901498fdbb200000000920317486f74656c20414b4120426f73746f6e20436f6d6d6f6e",
+      "name": "Hotel AKA Boston Common",
+      "address": "Hotel AKA Boston Common, 90 Tremont Street, Boston, MA 02108, United States of America",
+      "latitude": 42.3573301,
+      "longitude": -71.0606926,
+      "distance_m": 431
+    },
+    {
+      "place_id": "5124b4063f43c451c059fb2cef734b2e4540f00102f90184e2c8010000000092031a57796e6468616d20426f73746f6e20426561636f6e2048696c6c",
+      "name": "Wyndham Boston Beacon Hill",
+      "address": "Wyndham Boston Beacon Hill, 5 Blossom Street, Boston, MA 02114, United States of America",
+      "latitude": 42.36167763880254,
+      "longitude": -71.06660438208252,
+      "distance_m": 458
+    },
+    {
+      "place_id": "511ccb60318fc451c059bb40eec7922d4540f00103f901b8e0eb150000000092030f48616d70736869726520486f757365",
+      "name": "Hampshire House",
+      "address": "Hampshire House, 84 Beacon Street, Boston, MA 02108, United States of America",
+      "latitude": 42.3560419,
+      "longitude": -71.0712398,
+      "distance_m": 469
+    },
+    {
+      "place_id": "5178e283e8dac351c05967a5ff9bcd2d4540f00103f9011e0296b5000000009203114f6d6e69205061726b657220486f757365",
+      "name": "Omni Parker House",
+      "address": "Omni Parker House, 60 School Street, Boston, MA 02108, United States of America",
+      "latitude": 42.3578372,
+      "longitude": -71.0602361,
+      "distance_m": 469
+    },
+    {
+      "place_id": "5156c50a6defc351c0591e6cb1db672d4540f00103f90111a50bf60000000092031854686520476f646672657920486f74656c20426f73746f6e",
+      "name": "The Godfrey Hotel Boston",
+      "address": "The Godfrey Hotel Boston, 505 Washington Street, Boston, MA 02111, United States of America",
+      "latitude": 42.354732,
+      "longitude": -71.0614884,
+      "distance_m": 484
+    },
+    {
+      "place_id": "51f6cbcc7113c451c05980ca4285342d4540f00103f901a1c9dcb200000000920318546865205269747a2d4361726c746f6e2c20426f73746f6e",
+      "name": "The Ritz-Carlton, Boston",
+      "address": "The Ritz-Carlton, Boston, 10 Avery Street, Boston, MA 02111, United States of America",
+      "latitude": 42.3531653,
+      "longitude": -71.0636868,
+      "distance_m": 525
+    },
+    {
+      "place_id": "513ba8c4758cc451c0596823d74d292e4540f00103f90163e1c4c70100000092031154686520576869746e657920486f74656c",
+      "name": "The Whitney Hotel",
+      "address": "The Whitney Hotel, 170 Charles Street, Boston, MA 02114, United States of America",
+      "latitude": 42.3606355,
+      "longitude": -71.071073,
+      "distance_m": 542
+    },
+    {
+      "place_id": "5142227bfc91c451c059126fead6282e4540f00102f9011938b130000000009203134a6f686e204a6566667269657320486f757365",
+      "name": "John Jeffries House",
+      "address": "John Jeffries House, 14 Frances Appleton Bridge, Boston, MA 02114, United States of America",
+      "latitude": 42.36062132307974,
+      "longitude": -71.07141029381549,
+      "distance_m": 563
+    },
+    {
+      "place_id": "516bdfc9e97ec451c059becf6ac5582e4540f00102f901f412c40100000000920311546865204c69626572747920486f74656c",
+      "name": "The Liberty Hotel",
+      "address": "The Liberty Hotel, 215 Charles Street, Boston, MA 02114, United States of America",
+      "latitude": 42.36208408084302,
+      "longitude": -71.07024616922506,
+      "distance_m": 613
+    },
+    {
+      "place_id": "517a22e3ace3c351c059dbe275583c2d4540f00103f901d480959000000000920314487961747420526567656e637920426f73746f6e",
+      "name": "Hyatt Regency Boston",
+      "address": "Hyatt Regency Boston, 1 Avenue De Lafayette, Boston, MA 02111, United States of America",
+      "latitude": 42.3534041,
+      "longitude": -71.0607712,
+      "distance_m": 629
+    },
+    {
+      "place_id": "5188a657b55fc451c059c569f896102d4540f00101f901acf9000000000000920319466f757220536561736f6e7320486f74656c20426f73746f6e",
+      "name": "Four Seasons Hotel Boston",
+      "address": "Four Seasons Hotel Boston, 200 Boylston Street, Boston, MA 02116, United States of America",
+      "latitude": 42.352068778319826,
+      "longitude": -71.06834157523747,
+      "distance_m": 645
+    },
+    {
+      "place_id": "51c702154493c451c059301812e62c2d4540f00103f901c9a00dc101000000920312546865204e65776275727920426f73746f6e",
+      "name": "The Newbury Boston",
+      "address": "The Newbury Boston, 1 Newbury Street, Boston, MA 02116, United States of America",
+      "latitude": 42.3529327,
+      "longitude": -71.0714884,
+      "distance_m": 690
+    },
+    {
+      "place_id": "51898bedffadc351c0599e1c4f159d2d4540f00103f90100461c3102000000920313436c756220517561727465727320486f74656c",
+      "name": "Club Quarters Hotel",
+      "address": "Club Quarters Hotel, 161 Devonshire Street, Boston, MA 02110, United States of America",
+      "latitude": 42.3563563,
+      "longitude": -71.0574951,
+      "distance_m": 707
+    },
+    {
+      "place_id": "515057d2e5a8c351c0594370010ddb2d4540f00103f9014b9167c60100000092031548796174742043656e747269632046616e6575696c",
+      "name": "Hyatt Centric Faneuil",
+      "address": "Hyatt Centric Faneuil, 54-68 Devonshire Street, Boston, MA 02109, United States of America",
+      "latitude": 42.3582474,
+      "longitude": -71.0571837,
+      "distance_m": 723
+    },
+    {
+      "place_id": "513dcfd3a332c451c059bcc2b9e3e72c4540f00102f901c10b3606000000009203085720426f73746f6e",
+      "name": "W Boston",
+      "address": "W Boston, 100 Stuart Street, Boston, MA 02116, United States of America",
+      "latitude": 42.35082670755716,
+      "longitude": -71.06559081730389,
+      "distance_m": 752
+    },
+    {
+      "place_id": "51682bb75222c451c0598332a7c9e92c4540f00102f9012390512c000000009203144d6f787920426f73746f6e20446f776e746f776e",
+      "name": "Moxy Boston Downtown",
+      "address": "Moxy Boston Downtown, 240 Tremont Street, Boston, MA 02116, United States of America",
+      "latitude": 42.35088463462764,
+      "longitude": -71.06459491622593,
+      "distance_m": 753
+    },
+    {
+      "place_id": "514a04908dfec351c05986964fe5932e4540f00102f9013dfcc301000000009203134575726f73746172732054686520426f786572",
+      "name": "Eurostars The Boxer",
+      "address": "Eurostars The Boxer, 107 Merrimac Street, Boston, MA 02114, United States of America",
+      "latitude": 42.363888419972724,
+      "longitude": -71.06241168083321,
+      "distance_m": 758
+    },
+    {
+      "place_id": "517d1a270872c451c05901312c12ef2c4540f00101f90197fd00000000000092031848696c746f6e20426f73746f6e205061726b20506c617a61",
+      "name": "Hilton Boston Park Plaza",
+      "address": "Hilton Boston Park Plaza, 50 Park Plaza, Boston, MA 02116, United States of America",
+      "latitude": 42.35104586751732,
+      "longitude": -71.06945995157908,
+      "distance_m": 783
+    },
+    {
+      "place_id": "5127bf45274bc451c059ae0c4f54db2c4540f00103f90114b8d0540000000092031a52657665726520486f74656c20426f73746f6e20436f6d6d6f6e",
+      "name": "Revere Hotel Boston Common",
+      "address": "Revere Hotel Boston Common, 200 Stuart Street, Boston, MA 02116, United States of America",
+      "latitude": 42.3504434,
+      "longitude": -71.067087,
+      "distance_m": 800
+    },
+    {
+      "place_id": "51f32a210ec8c351c05984dca051152d4540f00103f9013a802ef600000000920317436875726368696c6c204174205468652052616469616e",
+      "name": "Churchill At The Radian",
+      "address": "Churchill At The Radian, 120 Kingston Street, Boston, MA 02111, United States of America",
+      "latitude": 42.3522131,
+      "longitude": -71.0590854,
+      "distance_m": 821
+    },
+    {
+      "place_id": "51716d3a1eedc351c0595194d3349e2e4540f00102f901c0cee81c0000000092030a4f6e797820486f74656c",
+      "name": "Onyx Hotel",
+      "address": "Onyx Hotel, 155 Portland Street, Boston, MA 02114, United States of America",
+      "latitude": 42.364203074751124,
+      "longitude": -71.06134753900348,
+      "distance_m": 827
+    },
+    {
+      "place_id": "5111925e8f33c451c05957be39a6cd2c4540f00102f901b03d2e1800000000920319436f7572747961726420426f73746f6e20446f776e746f776e",
+      "name": "Courtyard Boston Downtown",
+      "address": "Courtyard Boston Downtown, 275 Tremont Street, Boston, MA 02116, United States of America",
+      "latitude": 42.35002591914661,
+      "longitude": -71.06564697490127,
+      "distance_m": 841
+    },
+    {
+      "place_id": "51f7a7f9cf3fc451c0598668be94cb2c4540f00103f90130f55aa000000000920319466f756e6420486f74656c20426f73746f6e20436f6d6d6f6e",
+      "name": "Found Hotel Boston Common",
+      "address": "Found Hotel Boston Common, 78 Charles Street South, Boston, MA 02116, United States of America",
+      "latitude": 42.3499628,
+      "longitude": -71.0663948,
+      "distance_m": 848
+    },
+    {
+      "place_id": "51eafd3835f3c351c0596b68f9c5b22e4540f00102f9011bff291800000000920330486f6c6964617920496e6e204578707265737320486f74656c20262053756974657320426f73746f6e2047617264656e",
+      "name": "Holiday Inn Express Hotel & Suites Boston Garden",
+      "address": "Holiday Inn Express Hotel & Suites Boston Garden, 280 Friend Street, Boston, MA 02114, United States of America",
+      "latitude": 42.36483072927589,
+      "longitude": -71.06171923223124,
+      "distance_m": 877
+    },
+    {
+      "place_id": "5108aaebf593c351c0591f2c6343372e4540f00103f90137802ef60000000092031454686520426f73746f6e69616e20426f73746f6e",
+      "name": "The Bostonian Boston",
+      "address": "The Bostonian Boston, 54-68 Blackstone Street, Boston, MA 02109, United States of America",
+      "latitude": 42.3610615,
+      "longitude": -71.0559058,
+      "distance_m": 910
+    },
+    {
+      "place_id": "5197c13f9694c351c0595f004a124a2e4540f00102f9015eacc4370000000092032043616e6f70792062792048696c746f6e20426f73746f6e20446f776e746f776e",
+      "name": "Canopy by Hilton Boston Downtown",
+      "address": "Canopy by Hilton Boston Downtown, 99 Blackstone Street, Boston, MA 02201, United States of America",
+      "latitude": 42.36163548100807,
+      "longitude": -71.05594402528946,
+      "distance_m": 936
+    },
+    {
+      "place_id": "51a3d518fa7ec351c0592867ef34a32d4540f00102f9014be6c30100000000920312546865204c616e6768616d20426f73746f6e",
+      "name": "The Langham Boston",
+      "address": "The Langham Boston, 27-47 Oliver Street, Boston, MA 02109, United States of America",
+      "latitude": 42.35654317559812,
+      "longitude": -71.05462505746122,
+      "distance_m": 936
+    },
+    {
+      "place_id": "5173ccede1f4c351c0595e234f94cb2e4540f00102f9012d4f602700000000920308636974697a656e4d",
+      "name": "citizenM",
+      "address": "citizenM, 70 Causeway Street, Boston, MA 02114, United States of America",
+      "latitude": 42.3655877481858,
+      "longitude": -71.06182144377253,
+      "distance_m": 952
+    },
+    {
+      "place_id": "51333be6971cc451c05921600894a82c4540f00103f901918f91710000000092032c446f75626c65547265652062792048696c746f6e20486f74656c20426f73746f6e202d20446f776e746f776e",
+      "name": "DoubleTree by Hilton Hotel Boston - Downtown",
+      "address": "DoubleTree by Hilton Hotel Boston - Downtown, 821 Washington Street, Boston, MA 02111, United States of America",
+      "latitude": 42.3488946,
+      "longitude": -71.0642452,
+      "distance_m": 976
+    },
+    {
+      "place_id": "51db5ceb4177c351c059fe2c9622f92d4540f00103f90138802ef60000000092031a4f616b776f6f6420617420446f776e746f776e20426f73746f6e",
+      "name": "Oakwood at Downtown Boston",
+      "address": "Oakwood at Downtown Boston, 131 State Street, Boston, MA 02109, United States of America",
+      "latitude": 42.3591655,
+      "longitude": -71.0541539,
+      "distance_m": 984
+    },
+    {
+      "place_id": "5198fc4ffe6ec351c0597c123356f62d4540f00103f90139802ef60000000092032e4d617272696f7474205661636174696f6e20436c75622050756c7365c2ae20617420437573746f6d20486f757365",
+      "name": "Marriott Vacation Club Pulse\u00ae at Custom House",
+      "address": "Marriott Vacation Club Pulse\u00ae at Custom House, 3 McKinley Square, Boston, MA 02109, United States of America",
+      "latitude": 42.3590801,
+      "longitude": -71.0536495,
+      "distance_m": 1023
+    },
+    {
+      "place_id": "5130ac3f2968c351c05991d3a19fbd2d4540f00102f9017500a83000000000920309546865204461676e79",
+      "name": "The Dagny",
+      "address": "The Dagny, 89 Broad Street, Boston, MA 02110, United States of America",
+      "latitude": 42.35734935189897,
+      "longitude": -71.05323249071148,
+      "distance_m": 1044
+    },
+    {
+      "place_id": "512a3927f6d0c351c0592d5a80b6d52e4540f00103f901f6f642c302000000920309436f75727479617264",
+      "name": "Courtyard",
+      "address": "Courtyard, 107 Beverly Street, Boston, MA 02114, United States of America",
+      "latitude": 42.365897,
+      "longitude": -71.059629,
+      "distance_m": 1059
+    },
+    {
+      "place_id": "514e9b711aa2c451c059161d249fb22c4540f00103f90140bcfaec02000000920309486f74656c20416b61",
+      "name": "Hotel Aka",
+      "address": "Hotel Aka, 154 Berkeley Street, Boston, MA 02116, United States of America",
+      "latitude": 42.3492011,
+      "longitude": -71.072394,
+      "distance_m": 1073
+    },
+    {
+      "place_id": "51818cca9761c351c059d8309e9cfc2d4540f00103f9010b2496b50000000092030e486172626f727369646520496e6e",
+      "name": "Harborside Inn",
+      "address": "Harborside Inn, 165 State Street, Boston, MA 02109, United States of America",
+      "latitude": 42.3592716,
+      "longitude": -71.0528316,
+      "distance_m": 1093
+    },
+    {
+      "place_id": "51f389879254c351c059076ca7314a2d4540f00102f90153b1a10500000000920317496e746572436f6e74696e656e74616c20426f73746f6e",
+      "name": "InterContinental Boston",
+      "address": "InterContinental Boston, 510 Atlantic Avenue, Boston, MA 02210, United States of America",
+      "latitude": 42.353826719998374,
+      "longitude": -71.05203688846795,
+      "distance_m": 1216
+    },
+    {
+      "place_id": "517363a545c4c451c0596c48cf8f9e2c4540f00102f9010f326c0e0000000092030d31343020436c6172656e646f6e",
+      "name": "140 Clarendon",
+      "address": "140 Clarendon Street, Boston, MA 02116, United States of America",
+      "latitude": 42.34858892079578,
+      "longitude": -71.07447949553698,
+      "distance_m": 1222
+    },
+    {
+      "place_id": "510a2c802983c451c05976210cf2692c4540f00103f901380625ca0100000092030d5374617970696e656170706c65",
+      "name": "Staypineapple",
+      "address": "Staypineapple, 26 Chandler Street, Boston, MA 02116, United States of America",
+      "latitude": 42.3469832,
+      "longitude": -71.0705055,
+      "distance_m": 1237
+    },
+    {
+      "place_id": "51306e13a9cfc451c05932efb1c3ea2e4540f00102f901996ec4010000000092031854686520526f79616c20536f6e6573746120426f73746f6e",
+      "name": "The Royal Sonesta Boston",
+      "address": "The Royal Sonesta Boston, 40 Edwin H. Land Boulevard, Cambridge, MA 02142, United States of America",
+      "latitude": 42.366539441949854,
+      "longitude": -71.0751745881796,
+      "distance_m": 1252
+    },
+    {
+      "place_id": "5124d4d705cdc451c0595fdfa140992c4540f00102f901fa16c40100000000920307526166666c6573",
+      "name": "Raffles",
+      "address": "Raffles, 40 Trinity Place, Boston, MA 02116, United States of America",
+      "latitude": 42.34842689422543,
+      "longitude": -71.07501360013026,
+      "distance_m": 1263
+    },
+    {
+      "place_id": "51e67a1a27e0c451c0590196dd20ae2c4540f00102f9010c7ba8300000000092031f54686520466169726d6f6e7420436f706c657920506c617a6120486f74656c",
+      "name": "The Fairmont Copley Plaza Hotel",
+      "address": "The Fairmont Copley Plaza Hotel, 138 Saint James Avenue, Boston, MA 02116, United States of America",
+      "latitude": 42.349063976475016,
+      "longitude": -71.07618119798607,
+      "distance_m": 1268
+    },
+    {
+      "place_id": "5163b5672941c351c059575383941a2e4540f00102f901f70bc4010000000092031a426f73746f6e204d617272696f7474204c6f6e67205768617266",
+      "name": "Boston Marriott Long Wharf",
+      "address": "Boston Marriott Long Wharf, 296 State Street, Boston, MA 02109, United States of America",
+      "latitude": 42.360186161159326,
+      "longitude": -71.0508521569041,
+      "distance_m": 1272
+    },
+    {
+      "place_id": "512bbddb6138c351c05975649b0aa72d4540f00103f901743a074f00000000920313426f73746f6e20486172626f7220486f74656c",
+      "name": "Boston Harbor Hotel",
+      "address": "Boston Harbor Hotel, 70 Rowes Wharf, Boston, MA 02110, United States of America",
+      "latitude": 42.3566602,
+      "longitude": -71.0503163,
+      "distance_m": 1287
+    },
+    {
+      "place_id": "51fc40a84107c551c059c194dcbccc2c4540f00103f9012e3d04bf01000000920311436861726c65736d61726b20486f74656c",
+      "name": "Charlesmark Hotel",
+      "address": "Charlesmark Hotel, 655 Boylston Street, Boston, MA 02116, United States of America",
+      "latitude": 42.3499981,
+      "longitude": -71.0785679,
+      "distance_m": 1338
+    },
+    {
+      "place_id": "51f6076fb488c451c059a4c684984b2c4540f00103f90118ebfba700000000920314546865205265766f6c7574696f6e20486f74656c",
+      "name": "The Revolution Hotel",
+      "address": "The Revolution Hotel, 40 Berkeley Street, Boston, MA 02116, United States of America",
+      "latitude": 42.346057,
+      "longitude": -71.0708438,
+      "distance_m": 1344
+    }
+  ]
+}

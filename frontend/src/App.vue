@@ -1,5 +1,6 @@
 <script setup>
 import { onMounted, ref } from 'vue'
+import Discovery from './Discovery.vue'
 
 const users = ref([])
 const userId = ref('')
@@ -100,6 +101,8 @@ async function search() {
 <template>
   <main>
     <h1>QuikTrip</h1>
+    <Discovery />
+    <h2>Classroom stays</h2>
     <p>Search hotel names to explore the supplied classroom stays.</p>
     <p class="muted">Demo data only. Dates are fixed; no real reservations or payments.</p>
     <section aria-labelledby="traveler-heading">

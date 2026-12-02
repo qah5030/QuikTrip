@@ -1,0 +1,61 @@
+{
+  "label": "SYNTHETIC FIXTURE ONLY. These names, identifiers, and coordinates are test data, not live hotel evidence.",
+  "geocoding": [
+    {
+      "properties": {
+        "postcode": "02108",
+        "country_code": "us",
+        "result_type": "postcode",
+        "formatted": "Fixture ZIP 02108 (not live)"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -71.06,
+          42.36
+        ]
+      }
+    }
+  ],
+  "places": [
+    {
+      "properties": {
+        "place_id": "fixture-one",
+        "name": "Fixture Hotel One \u2014 test data",
+        "formatted": "Fixture address only"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -71.08,
+          42.375
+        ]
+      }
+    },
+    {
+      "properties": {
+        "place_id": "fixture-two",
+        "name": "Fixture Hotel Two \u2014 test data"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -71.04,
+          42.35
+        ]
+      }
+    },
+    {
+      "properties": {
+        "place_id": "fixture-missing"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -71.08,
+          42.34
+        ]
+      }
+    }
+  ]
+}
