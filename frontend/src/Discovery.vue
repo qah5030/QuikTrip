@@ -10,11 +10,68 @@ const result = ref(null)
 const selected = ref('')
 const mapElement = ref(null)
 const mapError = ref(false)
+const savedIds = ref(new Set())
+const savingIds = ref(new Set())
+const statusReady = ref(false)
+const storageMessage = ref('')
+const storageError = ref('')
+const money = cents => new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' }).format(cents / 100)
+
+async function localRequest(path, options) {
+  const response = await fetch(path, options)
+  const data = response.status === 204 ? null : await response.json()
+  if (!response.ok) {
+    const problem = new Error(data.detail?.message || (typeof data.detail === 'string' ? data.detail : 'Local storage request failed.'))
+    problem.code = data.detail?.code
+    throw problem
+  }
+  return data
+}
+
+async function loadStatus() {
+  statusReady.value = false
+  try {
+    const data = await localRequest('/api/local/status')
+    savedIds.value = new Set(data.saved_ids)
+    statusReady.value = true
+    storageError.value = ''
+  } catch { storageError.value = 'Cannot check saved hotel status. Retry before adding or removing hotels.' }
+}
+
+async function changeLocal(hotel, remove = false) {
+  if (!result.value || savingIds.value.has(hotel.place_id)) return
+  savingIds.value.add(hotel.place_id)
+  storageError.value = ''
+  storageMessage.value = ''
+  try {
+    if (remove) {
+      await localRequest(`/api/local/hotels/${encodeURIComponent(hotel.place_id)}`, { method: 'DELETE' })
+      savedIds.value.delete(hotel.place_id)
+      if (result.value.source === 'local') {
+        result.value.hotels = result.value.hotels.filter(h => h.place_id !== hotel.place_id)
+        if (selected.value === hotel.place_id) selected.value = ''
+        layers.clearLayers()
+        markers.clear()
+        draw()
+        state.value = result.value.hotels.length ? 'results' : 'empty'
+      }
+      storageMessage.value = 'Removed from local storage, including ZIP associations and simulated nightly records.'
+    } else {
+      await localRequest('/api/local/hotels', { method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ hotel, center: result.value.center }) })
+      savedIds.value.add(hotel.place_id)
+      storageMessage.value = 'Saved locally. Search this ZIP again to view the dated simulated rates and room counts.'
+    }
+  } catch (problem) { storageError.value = problem.message }
+  finally { savingIds.value.delete(hotel.place_id) }
+}
+
 let map, layers, requestController
 const markers = new Map()
 let sequence = 0
 
 onMounted(() => {
+  loadStatus()
   map = L.map(mapElement.value).setView([39.5, -98.35], 3)
   L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
     maxZoom: 19, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
@@ -81,6 +138,7 @@ async function search() {
   layers?.clearLayers()
   markers.clear()
   message.value = ''
+  storageMessage.value = ''
   if (!/^[0-9]{5}$/.test(zip.value)) {
     state.value = 'invalid'
     message.value = 'Enter exactly five ZIP-code digits, including any leading zeros.'
@@ -90,20 +148,20 @@ async function search() {
   requestController = new AbortController()
   const timer = setTimeout(() => requestController?.abort(), 30000)
   try {
-    const response = await fetch(`/api/discovery?zip=${encodeURIComponent(zip.value)}`, { signal: requestController.signal })
-    const data = await response.json()
-    if (id !== sequence) return
-    if (!response.ok) {
-      state.value = data.detail?.code === 'unresolved_zip' ? 'unresolved' : 'error'
-      message.value = data.detail?.message || 'Search failed. Please retry.'
-      return
+    // A local failure stops here; only successful empty local results allow API fallback.
+    let data = await localRequest(`/api/local/search?zip=${encodeURIComponent(zip.value)}`, { signal: requestController.signal })
+    if (!data.hotels.length) {
+      data = await localRequest(`/api/discovery?zip=${encodeURIComponent(zip.value)}`, { signal: requestController.signal })
+      data.source = 'api'
     }
+    if (id !== sequence) return
+    await loadStatus()
     result.value = data
     state.value = data.hotels.length ? 'results' : 'empty'
     try { draw() } catch { mapError.value = true }
   } catch (problem) {
     if (id !== sequence) return
-    state.value = 'error'
+    state.value = problem.code === 'unresolved_zip' ? 'unresolved' : 'error'
     message.value = problem.name === 'AbortError' ? 'Search timed out. Please retry.' : 'Could not reach the search service. Check the backend and retry.'
   } finally { clearTimeout(timer) }
 }
@@ -125,10 +183,14 @@ async function search() {
     <div role="status" aria-live="polite" aria-atomic="true">
       <p v-if="state === 'idle'">Enter a ZIP code to begin.</p>
       <p v-if="state === 'loading'">Resolving the ZIP code and looking for nearby hotels…</p>
+      <p v-if="result"><strong>{{ result.source === 'local' ? 'Saved locally — your saved subset' : 'API results' }}</strong></p>
       <p v-if="result"><strong>{{ result.hotels.length }} hotel(s)</strong> within 5 km of {{ result.center.label }}.</p>
-      <p v-if="state === 'empty'">No displayable nearby hotels were returned. Try another ZIP code.</p>
+      <p v-if="state === 'empty'">{{ result?.source === 'local' ? 'No locally saved hotels remain. Search again to find API results.' : 'No displayable nearby hotels were returned. Try another ZIP code.' }}</p>
       <p v-if="selected && result">Selected: {{ result.hotels.find(h => h.place_id === selected)?.name }}</p>
     </div>
+    <p v-if="storageError" role="alert">{{ storageError }} <button @click="loadStatus">Retry saved status</button></p>
+    <p v-if="storageMessage" role="status">{{ storageMessage }}</p>
+    <p v-if="result?.source === 'local'"><strong>Simulated course data:</strong> dated nightly rates and rooms below are fictional database values, not provider inventory.</p>
     <div class="discovery-layout" :aria-busy="state === 'loading'">
       <ol class="hotel-list" aria-label="Nearby hotels">
         <li v-for="(hotel, index) in result?.hotels || []" :key="hotel.place_id" :class="{ selected: selected === hotel.place_id }">
@@ -137,13 +199,21 @@ async function search() {
             <span>{{ hotel.address || 'Address unavailable' }}</span>
             <small>{{ (hotel.distance_m / 1000).toFixed(2) }} km from ZIP point · {{ hotel.latitude.toFixed(5) }}, {{ hotel.longitude.toFixed(5) }}</small>
           </button>
+          <div class="local-actions">
+            <button :disabled="!statusReady || savedIds.has(hotel.place_id) || savingIds.has(hotel.place_id)" @click="changeLocal(hotel)">{{ savedIds.has(hotel.place_id) ? 'Saved locally' : savingIds.has(hotel.place_id) ? 'Saving…' : 'Add to Local' }}</button>
+            <button v-if="savedIds.has(hotel.place_id)" :disabled="!statusReady || savingIds.has(hotel.place_id)" @click="changeLocal(hotel, true)">Remove from Local</button>
+          </div>
+          <div v-if="hotel.nights" class="local-nights"><strong>Simulated course data</strong>
+            <p v-if="!hotel.nights.length">No dated simulated records are available.</p>
+            <ul><li v-for="night in hotel.nights" :key="night.stay_date">{{ night.stay_date }}: {{ money(night.nightly_rate_cents) }} · {{ night.rooms_available }} rooms</li></ul>
+          </div>
         </li>
       </ol>
       <div><div ref="mapElement" class="discovery-map" role="region" aria-label="Nearby hotels map"></div>
         <p v-if="mapError" role="status">Some map imagery could not load. Hotel coordinates and list selection remain available.</p>
       </div>
     </div>
-    <p class="muted">Location data: <a href="https://www.geoapify.com/">Powered by Geoapify</a>. Up to 50 results; coverage varies and this is not an exhaustive inventory. No room availability, prices, ratings, or booking confirmation are provided.</p>
+    <p class="muted">Location data: <a href="https://www.geoapify.com/">Powered by Geoapify</a>. Live API searches return up to 50 results; saved local results are your saved subset. Coverage varies and this is not an exhaustive inventory. No room availability, prices, ratings, or booking confirmation are provided.</p>
     <p v-if="result?.limit_reached">The provider result limit was reached; additional hotels may exist.</p>
     <p v-if="result?.omitted_count">{{ result.omitted_count }} record(s) could not be displayed because an identifier or valid in-radius coordinates were unavailable.</p>
   </section>

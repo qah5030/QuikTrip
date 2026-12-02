@@ -1,0 +1,12 @@
+{
+  "label": "ACTUAL LIVE OPENAI FAILURE, not successful model evidence",
+  "code": "model_quota",
+  "message": "OpenAI API credits/quota are unavailable. Check the API project billing and usage limits.",
+  "trace": {
+    "question": "Which saved hotels in ZIP 02108 have one room from October 10 to October 12, 2026 for under $250 total?",
+    "provider": "OpenAI",
+    "schema": "saved_hotels(hotel_id TEXT PRIMARY KEY, name TEXT nullable, address TEXT nullable, latitude REAL, longitude REAL)\nsaved_hotel_zips(hotel_id TEXT, zip TEXT) -- saved ZIP association\nsaved_zip_context(zip TEXT PRIMARY KEY, label TEXT, latitude REAL, longitude REAL)\ndemo_hotel_nights(hotel_id TEXT, stay_date TEXT YYYY-MM-DD, nightly_rate_cents INTEGER, rooms_available INTEGER)\n-- (hotel_id,stay_date) is unique; rates/rooms are SIMULATED classroom data, not real hotel inventory.",
+    "model_requests": [],
+    "provider_error_code": "credit_balance_exhausted"
+  }
+}

@@ -5,7 +5,7 @@ export default defineConfig({
   plugins: [vue()],
   server: {
     proxy: {
-      '/api': 'http://127.0.0.1:8000',
+      '/api': process.env.QUIKTRIP_BACKEND_URL || 'http://127.0.0.1:8000',
     },
   },
 })

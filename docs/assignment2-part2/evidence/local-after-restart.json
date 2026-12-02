@@ -1,0 +1,53 @@
+{
+  "provider": "Geoapify (saved snapshots)",
+  "source": "local",
+  "center": {
+    "zip": "02108",
+    "label": "Beacon Hill, Boston, MA 02108, United States of America",
+    "latitude": 42.357585237,
+    "longitude": -71.06593173
+  },
+  "radius_m": 5000,
+  "limit": null,
+  "limit_reached": false,
+  "omitted_count": 0,
+  "simulated_course_data": true,
+  "hotels": [
+    {
+      "place_id": "5188d48d3275c451c059168dcc63af2d4540f00102f901dbb731180000000092031c426561636f6e2048696c6c20486f74656c20616e642042697374726f",
+      "name": "Beacon Hill Hotel and Bistro",
+      "address": "Beacon Hill Hotel and Bistro, 25-29 Charles Street, Boston, MA 02114, United States of America",
+      "latitude": 42.35691497314308,
+      "longitude": -71.06965316629987,
+      "distance_m": 315,
+      "saved": true,
+      "nights": [
+        {
+          "stay_date": "2026-10-10",
+          "nightly_rate_cents": 10000,
+          "rooms_available": 20
+        },
+        {
+          "stay_date": "2026-10-11",
+          "nightly_rate_cents": 10000,
+          "rooms_available": 20
+        },
+        {
+          "stay_date": "2026-10-12",
+          "nightly_rate_cents": 10000,
+          "rooms_available": 20
+        },
+        {
+          "stay_date": "2026-10-13",
+          "nightly_rate_cents": 10000,
+          "rooms_available": 20
+        },
+        {
+          "stay_date": "2026-10-14",
+          "nightly_rate_cents": 10000,
+          "rooms_available": 20
+        }
+      ]
+    }
+  ]
+}

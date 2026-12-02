@@ -1,0 +1,247 @@
+{
+  "label": "MOCK MODEL + SYNTHETIC DATA ONLY. No live OpenAI calls.",
+  "cases": {
+    "success": {
+      "model_calls": [
+        "hotel_query",
+        "hotel_answer"
+      ],
+      "database_unchanged": true,
+      "result": {
+        "answer": {
+          "status": "answer",
+          "summary": "MOCK MODEL: simulated course fixture only.",
+          "recommendations": [
+            {
+              "hotel_id": "fixture-a",
+              "reason": "Matches the synthetic fixture query."
+            },
+            {
+              "hotel_id": "fixture-b",
+              "reason": "Matches the synthetic fixture query."
+            }
+          ]
+        },
+        "records": [
+          {
+            "hotel_id": "fixture-a",
+            "name": "Fixture Hotel A",
+            "address": "Synthetic test address",
+            "latitude": 42.361,
+            "longitude": -71.061,
+            "zips": [
+              "02108"
+            ],
+            "nights": [
+              {
+                "stay_date": "2026-10-10",
+                "nightly_rate_cents": 10000,
+                "rooms_available": 20
+              },
+              {
+                "stay_date": "2026-10-11",
+                "nightly_rate_cents": 10000,
+                "rooms_available": 20
+              }
+            ],
+            "check_in": "2026-10-10",
+            "check_out": "2026-10-12",
+            "rooms_required": 1,
+            "total_cost_cents": 20000,
+            "simulated_course_data": true
+          },
+          {
+            "hotel_id": "fixture-b",
+            "name": "Fixture Hotel B",
+            "address": null,
+            "latitude": 42.359,
+            "longitude": -71.059,
+            "zips": [
+              "02108"
+            ],
+            "nights": [
+              {
+                "stay_date": "2026-10-10",
+                "nightly_rate_cents": 10000,
+                "rooms_available": 20
+              },
+              {
+                "stay_date": "2026-10-11",
+                "nightly_rate_cents": 10000,
+                "rooms_available": 20
+              }
+            ],
+            "check_in": "2026-10-10",
+            "check_out": "2026-10-12",
+            "rooms_required": 1,
+            "total_cost_cents": 20000,
+            "simulated_course_data": true
+          }
+        ],
+        "trace": {
+          "question": "Fixture question: success",
+          "provider": "OpenRouter",
+          "schema": "saved_hotels(hotel_id TEXT PRIMARY KEY, name TEXT nullable, address TEXT nullable, latitude REAL, longitude REAL)\nsaved_hotel_zips(hotel_id TEXT, zip TEXT) -- saved ZIP association\nsaved_zip_context(zip TEXT PRIMARY KEY, label TEXT, latitude REAL, longitude REAL)\ndemo_hotel_nights(hotel_id TEXT, stay_date TEXT YYYY-MM-DD, nightly_rate_cents INTEGER, rooms_available INTEGER)\n-- (hotel_id,stay_date) is unique; rates/rooms are SIMULATED classroom data, not real hotel inventory.",
+          "model_requests": [
+            {
+              "response_id": "mock-hotel_query",
+              "model": "mock-not-openai"
+            },
+            {
+              "response_id": "mock-hotel_answer",
+              "model": "mock-not-openai"
+            }
+          ],
+          "plan": {
+            "sql": "SELECT h.hotel_id, SUM(n.nightly_rate_cents) AS total_cost_cents FROM saved_hotels h JOIN saved_hotel_zips z ON z.hotel_id=h.hotel_id JOIN demo_hotel_nights n ON n.hotel_id=h.hotel_id WHERE z.zip='02108' AND n.stay_date>='2026-10-10' AND n.stay_date<'2026-10-12' GROUP BY h.hotel_id HAVING COUNT(DISTINCT n.stay_date)=2 AND MIN(n.rooms_available)>=1 AND SUM(n.nightly_rate_cents)<25000 ORDER BY total_cost_cents LIMIT 30",
+            "check_in": "2026-10-10",
+            "check_out": "2026-10-12",
+            "rooms_required": 1,
+            "reason": "Synthetic focused query fixture"
+          },
+          "query_validated": true,
+          "retrieved_rows": [
+            {
+              "hotel_id": "fixture-a",
+              "total_cost_cents": 20000
+            },
+            {
+              "hotel_id": "fixture-b",
+              "total_cost_cents": 20000
+            }
+          ],
+          "truncated": false,
+          "grounding_records": [
+            {
+              "hotel_id": "fixture-a",
+              "name": "Fixture Hotel A",
+              "address": "Synthetic test address",
+              "latitude": 42.361,
+              "longitude": -71.061,
+              "zips": [
+                "02108"
+              ],
+              "nights": [
+                {
+                  "stay_date": "2026-10-10",
+                  "nightly_rate_cents": 10000,
+                  "rooms_available": 20
+                },
+                {
+                  "stay_date": "2026-10-11",
+                  "nightly_rate_cents": 10000,
+                  "rooms_available": 20
+                }
+              ],
+              "check_in": "2026-10-10",
+              "check_out": "2026-10-12",
+              "rooms_required": 1,
+              "total_cost_cents": 20000,
+              "simulated_course_data": true
+            },
+            {
+              "hotel_id": "fixture-b",
+              "name": "Fixture Hotel B",
+              "address": null,
+              "latitude": 42.359,
+              "longitude": -71.059,
+              "zips": [
+                "02108"
+              ],
+              "nights": [
+                {
+                  "stay_date": "2026-10-10",
+                  "nightly_rate_cents": 10000,
+                  "rooms_available": 20
+                },
+                {
+                  "stay_date": "2026-10-11",
+                  "nightly_rate_cents": 10000,
+                  "rooms_available": 20
+                }
+              ],
+              "check_in": "2026-10-10",
+              "check_out": "2026-10-12",
+              "rooms_required": 1,
+              "total_cost_cents": 20000,
+              "simulated_course_data": true
+            }
+          ],
+          "excluded_incomplete_or_unavailable": 0
+        },
+        "simulated_course_data": true
+      }
+    },
+    "no_match": {
+      "model_calls": [
+        "hotel_query",
+        "hotel_answer"
+      ],
+      "database_unchanged": true,
+      "result": {
+        "answer": {
+          "status": "no_matches",
+          "summary": "MOCK MODEL: simulated course fixture only.",
+          "recommendations": []
+        },
+        "records": [],
+        "trace": {
+          "question": "Fixture question: no_match",
+          "provider": "OpenRouter",
+          "schema": "saved_hotels(hotel_id TEXT PRIMARY KEY, name TEXT nullable, address TEXT nullable, latitude REAL, longitude REAL)\nsaved_hotel_zips(hotel_id TEXT, zip TEXT) -- saved ZIP association\nsaved_zip_context(zip TEXT PRIMARY KEY, label TEXT, latitude REAL, longitude REAL)\ndemo_hotel_nights(hotel_id TEXT, stay_date TEXT YYYY-MM-DD, nightly_rate_cents INTEGER, rooms_available INTEGER)\n-- (hotel_id,stay_date) is unique; rates/rooms are SIMULATED classroom data, not real hotel inventory.",
+          "model_requests": [
+            {
+              "response_id": "mock-hotel_query",
+              "model": "mock-not-openai"
+            },
+            {
+              "response_id": "mock-hotel_answer",
+              "model": "mock-not-openai"
+            }
+          ],
+          "plan": {
+            "sql": "SELECT hotel_id FROM saved_hotels WHERE hotel_id='no-such-fixture' LIMIT 30",
+            "check_in": null,
+            "check_out": null,
+            "rooms_required": 1,
+            "reason": "Synthetic no-match fixture"
+          },
+          "query_validated": true,
+          "retrieved_rows": [],
+          "truncated": false,
+          "grounding_records": [],
+          "excluded_incomplete_or_unavailable": 0
+        },
+        "simulated_course_data": true
+      }
+    },
+    "disallowed": {
+      "model_calls": [
+        "hotel_query"
+      ],
+      "database_unchanged": true,
+      "result": {
+        "code": "query_rejected",
+        "message": "Only a bounded read-only hotel SELECT is allowed.",
+        "trace": {
+          "question": "Fixture question: disallowed",
+          "provider": "OpenRouter",
+          "schema": "saved_hotels(hotel_id TEXT PRIMARY KEY, name TEXT nullable, address TEXT nullable, latitude REAL, longitude REAL)\nsaved_hotel_zips(hotel_id TEXT, zip TEXT) -- saved ZIP association\nsaved_zip_context(zip TEXT PRIMARY KEY, label TEXT, latitude REAL, longitude REAL)\ndemo_hotel_nights(hotel_id TEXT, stay_date TEXT YYYY-MM-DD, nightly_rate_cents INTEGER, rooms_available INTEGER)\n-- (hotel_id,stay_date) is unique; rates/rooms are SIMULATED classroom data, not real hotel inventory.",
+          "model_requests": [
+            {
+              "response_id": "mock-hotel_query",
+              "model": "mock-not-openai"
+            }
+          ],
+          "plan": {
+            "sql": "DELETE FROM saved_hotels",
+            "check_in": null,
+            "check_out": null,
+            "rooms_required": 1,
+            "reason": "Synthetic malicious proposal \u2014 must be rejected"
+          }
+        }
+      }
+    }
+  }
+}

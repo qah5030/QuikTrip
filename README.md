@@ -121,3 +121,44 @@ SSL_CERT_FILE=/etc/ssl/cert.pem .venv/bin/python -m uvicorn app.main:app --host 
 ```
 
 This setting is per-process, contains no secret, and preserves certificate verification. Other systems should use their own valid CA bundle or normal working Python defaults. Live ZIP 02108 was subsequently verified in the API and browser; see the updated Assignment 2 report.
+
+## Assignment 2 Part Two: local storage and SQL RAG
+
+Work is on `assignment2_part2_in_class`, based on the published Part One checkpoint. No additional dependencies are required. The model adapters use Python's standard-library HTTPS. The selected provider is free Nemotron through OpenRouter when OPENROUTER_API_KEY is configured; the optional OpenAI adapter uses gpt-5-mini (OPENAI_MODEL).
+
+Add `OPENAI_API_KEY=...` to `backend/.env` on its own line, retaining `GEOAPIFY_API_KEY`. The backend reads the file per request; never put either key in the frontend, evidence, or Git. The chatbot sends the question, the four new table schemas, and bounded saved hotel/demo records to the selected provider. The optional OpenAI adapter uses `store: false`; OpenRouter uses its normal provider/account data policy. This is a local classroom app, not a deployed/authenticated booking service.
+
+Start the backend and frontend with the documented commands and the macOS CA setting above. Startup adds `saved_hotels`, `saved_zip_context`, `saved_hotel_zips`, and `demo_hotel_nights` without changing Assignment 1 tables. The real database is `backend/data/quiktrip.sqlite3`, unless `QUIKTRIP_DB` overrides it. Add to Local saves the provider ID and snapshot plus searched ZIP center/label. It creates five simulated nights for October 10–14, 2026 ($100/room/night, 20 rooms). Repeated saves neither duplicate rows nor replace existing snapshots/rates/room counts. Remove from Local cascades through that hotel's ZIP associations and demo nights; other records remain.
+
+ZIP lookup calls `/api/local/search` first. A successful nonempty result supplies saved snapshots and dated simulated data; only successful empty results trigger `/api/discovery`. Saved results are a subset, not a complete area inventory. A local database failure remains an error. `/api/discovery` itself is unchanged. The original classroom search/bookings remain below the assistant.
+
+Part Two API:
+
+- `GET /api/local/status`: provider identifiers saved in SQLite (used after refresh).
+- `GET /api/local/search?zip=02108`: saved matching hotels, stored center, dated demo nights, source label.
+- `POST /api/local/hotels`: `{hotel: {place_id,name,address,latitude,longitude}, center: {zip,label,latitude,longitude}}`.
+- `DELETE /api/local/hotels/{provider_id}`: remove that saved snapshot and its related rows.
+- `POST /api/chat`: `{question: "Which saved hotels in ZIP 02108 have a room October 10–12, 2026 under $250 total?"}`.
+
+The chatbot's first model request receives the question, new-table schemas, and query rules. The proposed SQL must be a SELECT over allowed tables. A separate SQLite `mode=ro` connection, query_only setting, authorizer table/function allowlists, execution budget, output-length budget, and 30-row limit constrain retrieval. Original traveler/booking tables, schema reads, writes, multiple statements, comments, extensions, and recursive CTEs are denied. The backend canonicalizes returned hotel IDs and recalculates multi-night costs from all requested nights and rooms. Missing nights or too few rooms exclude a hotel. The second model request receives the original question and these records; unknown recommendation IDs are rejected. UI cards show authoritative local dates, nightly records, and totals. The evidence disclosure includes proposed SQL, checked rows, canonical records, response IDs/models, and usage. It never includes request Authorization headers.
+
+Rates/availability are simulated historical course data. A stay October 10–12 includes October 10 and 11 only; the five default nights allow checkout October 15. Multi-room totals multiply the per-room nightly sum by requested rooms. For focused comparisons, give dates, ZIP, room count, and total budget. OpenAI errors, quotas, refused/incomplete output, rejected queries, no matches, and insufficient-data answers are distinct from successful recommendations. Real model availability and billing depend on the student's API account.
+
+Repeat checks from project root:
+
+```sh
+PYTHONPATH=backend PYTHONDONTWRITEBYTECODE=1 backend/.venv/bin/python -m unittest discover -s backend/tests -v
+backend/.venv/bin/python backend/tests/repeat_part2_checks.py /tmp/part2-mock-traces.json
+```
+
+Build from frontend with `npm run build`. The fixed JSON in `docs/assignment2-part2/fixtures.json` and exported mock traces are explicitly synthetic and use temporary databases, not live OpenAI calls. Model API tests also mock refusal, quota, offline, and incomplete-response failures without using provider credits.
+
+For the tutorial's manual database-viewer checkpoint, open the actual database path above in DB Browser for SQLite. Inspect a saved hotel's five dates in `demo_hotel_nights`. Change a chosen nightly rate/room count, record the values and hotel/date, and click **Write Changes**. Search the same ZIP again and compare the displayed date/values. Tests cover this data reread using temporary databases; they do not replace the student's manual checkpoint. Do not use the earlier Assignment 1 recordings as evidence for the new chatbot.
+
+### Free OpenRouter/Nemotron option (selected for Part Two)
+
+The initial OpenAI request returned `credit_balance_exhausted`; the student selected another allowed provider. Create a key at https://openrouter.ai/settings/keys and add `OPENROUTER_API_KEY=...` to backend/.env. A non-placeholder OpenRouter key automatically selects OpenRouter unless `LLM_PROVIDER` explicitly overrides it. Keep the Geoapify key. The OpenAI key is never sent to OpenRouter.
+
+The checked free registry model is `nvidia/nemotron-3.5-super-vl:free`, which listed structured outputs support on December 2, 2026. Override it with `OPENROUTER_MODEL` if the class uses another currently available Nemotron free model with structured-output support. The adapter refuses a model without the `:free` suffix; it does not silently choose a paid model. The OpenRouter Chat Completions request uses strict JSON schema and `provider.require_parameters=true`. Free model availability, quotas, routing and account privacy settings can affect requests; live verification must use the actual returned model IDs and errors. No SDK/dependency installation is needed.
+
+The two requests, SQL sandbox, canonical nightly validation, and trace display are unchanged across providers. `/api/chat/config` exposes only the selected provider/model for the UI, never credentials. The OpenAI adapter is retained as an explicitly configurable alternative, but its failed request is not successful live evidence.

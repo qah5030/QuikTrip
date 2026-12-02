@@ -37,3 +37,14 @@ section { margin: 2rem 0; }
 .hotel-marker span { display: grid; place-items: center; width: 32px; height: 32px; border: 2px solid white; border-radius: 50%; background: #184f85; color: white; box-shadow: 0 1px 5px #263e5480; font: bold 13px system-ui; }
 @media (max-width: 700px) { .discovery-layout { grid-template-columns: 1fr; } .discovery { padding: 1rem; } .hotel-list { max-height: 320px; } .discovery-map { height: 350px; } }
 .selected-marker span { background: #9a3c17; outline: 3px solid #f5c67a; }
+.hotel-list .local-actions { display: flex; gap: .5rem; padding: .6rem 1rem; flex-wrap: wrap; }
+.hotel-list .local-actions button { width: auto; background: #184f85; color: white; padding: .5rem; border-radius: 5px; }
+.hotel-list .local-nights { padding: 0 1rem 1rem; font-size: .85rem; }
+.hotel-list .local-nights ul { padding-left: 1rem; }
+.assistant textarea { width: 100%; font: inherit; padding: .8rem; border-radius: 6px; border: 1px solid #7b8996; resize: vertical; }
+.assistant form { display: block; }
+.assistant form button { margin-top: .8rem; }
+.assistant-cards { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit,minmax(min(100%,300px),1fr)); }
+.assistant-card { padding: 1rem; border: 1px solid #c9d2dc; border-radius: 8px; }
+.query-trace { margin-top: 1rem; }
+.query-trace pre { white-space: pre-wrap; overflow-wrap: anywhere; max-height: 500px; overflow: auto; background: #f3f6f9; padding: 1rem; }

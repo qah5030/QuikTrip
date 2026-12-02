@@ -4,13 +4,14 @@ import logging
 import sqlite3
 from fastapi import FastAPI, Request
 from fastapi.responses import JSONResponse
-from . import models
+from . import models, local_hotels
 from .controllers import router
 
 
 @asynccontextmanager
 async def lifespan(app):
     models.initialize()
+    local_hotels.initialize()
     yield
 
 

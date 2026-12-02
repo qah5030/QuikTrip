@@ -1,0 +1,14 @@
+{
+  "label": "SYNTHETIC COURSE FIXTURE. No hotel or model responses here establish live provider success.",
+  "center": {"zip":"02108","label":"Synthetic fixture ZIP","latitude":42.36,"longitude":-71.06},
+  "hotels": [
+    {"place_id":"fixture-a","name":"Fixture Hotel A","address":"Synthetic test address","latitude":42.361,"longitude":-71.061},
+    {"place_id":"fixture-b","name":"Fixture Hotel B","address":null,"latitude":42.359,"longitude":-71.059}
+  ],
+  "success_plan": {
+    "sql":"SELECT h.hotel_id, SUM(n.nightly_rate_cents) AS total_cost_cents FROM saved_hotels h JOIN saved_hotel_zips z ON z.hotel_id=h.hotel_id JOIN demo_hotel_nights n ON n.hotel_id=h.hotel_id WHERE z.zip='02108' AND n.stay_date>='2026-10-10' AND n.stay_date<'2026-10-12' GROUP BY h.hotel_id HAVING COUNT(DISTINCT n.stay_date)=2 AND MIN(n.rooms_available)>=1 AND SUM(n.nightly_rate_cents)<25000 ORDER BY total_cost_cents LIMIT 30",
+    "check_in":"2026-10-10","check_out":"2026-10-12","rooms_required":1,"reason":"Synthetic focused query fixture"
+  },
+  "no_match_plan": {"sql":"SELECT hotel_id FROM saved_hotels WHERE hotel_id='no-such-fixture' LIMIT 30","check_in":null,"check_out":null,"rooms_required":1,"reason":"Synthetic no-match fixture"},
+  "disallowed_plan": {"sql":"DELETE FROM saved_hotels","check_in":null,"check_out":null,"rooms_required":1,"reason":"Synthetic malicious proposal — must be rejected"}
+}
