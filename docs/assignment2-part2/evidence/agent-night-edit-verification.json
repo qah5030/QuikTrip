@@ -1,0 +1,34 @@
+{
+  "observation_date": "2026-12-04",
+  "performed_by": "Codex agent using SQLite directly at the student request; not a student-performed DB Browser checkpoint",
+  "hotel": {
+    "hotel_id": "5188d48d3275c451c059168dcc63af2d4540f00102f901dbb731180000000092031c426561636f6e2048696c6c20486f74656c20616e642042697374726f",
+    "name": "Beacon Hill Hotel and Bistro"
+  },
+  "before": {
+    "hotel_id": "5188d48d3275c451c059168dcc63af2d4540f00102f901dbb731180000000092031c426561636f6e2048696c6c20486f74656c20616e642042697374726f",
+    "stay_date": "2026-10-10",
+    "nightly_rate_cents": 10000,
+    "rooms_available": 20
+  },
+  "after_committed_and_reopened": {
+    "hotel_id": "5188d48d3275c451c059168dcc63af2d4540f00102f901dbb731180000000092031c426561636f6e2048696c6c20486f74656c20616e642042697374726f",
+    "stay_date": "2026-10-10",
+    "nightly_rate_cents": 5000,
+    "rooms_available": 10
+  },
+  "unrelated_rows_unchanged": true,
+  "browser_verification": "PASS: fresh ZIP search, then full page reload and repeated ZIP search both displayed 2026-10-10: $50.00 and 10 rooms",
+  "http_local_lookup_after_commit": {
+    "stay_date": "2026-10-10",
+    "nightly_rate_cents": 5000,
+    "rooms_available": 10
+  },
+  "expected_oct10_to12_total_cents": 15000,
+  "live_chatbot_verification": "PASS: browser displayed $150 total, October 10 at $50/10 rooms and October 11 at $100/20 rooms",
+  "completed_model_requests": 2,
+  "model_response_ids": [
+    "gen-1796409036-mTldYy9XDJ8y8MRNv5Iq",
+    "gen-1796409063-ZD0QvD1cLNYwd4RJsICM"
+  ]
+}

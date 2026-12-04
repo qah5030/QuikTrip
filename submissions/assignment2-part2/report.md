@@ -1,6 +1,6 @@
 # Assignment 2 Part Two — Local Hotel Storage and SQL RAG
 
-**Status:** local storage, two-request chatbot implementation, live Nemotron success/no-match checks, and live browser verification are complete. The student supplied the Part Two recording linked below; playback and sampled visual evidence were verified on December 4, 2026. The student's manual database-edit checkpoint remains unverified from the reviewed samples. This report must not be submitted as proof of completed checks that remain pending.
+**Status:** local storage, two-request chatbot implementation, live Nemotron success/no-match checks, and live browser verification are complete. The student supplied the Part Two recording linked below; playback and sampled visual evidence were verified on December 4, 2026. The database edit/commit/refresh check was subsequently completed by Codex at the student's explicit request on December 4, 2026, with the actor and method disclosed below. This does not claim a student-performed DB Browser session.
 
 ## Project access and configuration
 
@@ -87,7 +87,8 @@ This is SQL-based retrieval, not a vector database. The remote model cannot conn
 | Initial live OpenAI call | Complete query → retrieval → second response | Failed before a completed model response: `credit_balance_exhausted`; student selected OpenRouter | Actual live failure, not successful RAG |
 | Live OpenRouter success / no-match | Two actual model responses and checked grounding | Success retrieved Beacon Hill and $200 for Oct 10/11; under-$1 query retrieved zero rows and returned no_matches. Both workflows completed two real Nemotron calls, each reporting zero cost | LIVE MODEL + SQLITE |
 | New Part Two recording | Accessible evidence for the new workflow | Kaltura link plays without signing in; duration 01:35. Samples show removal, API results, chatbot loading/answer, expanded evidence, and insufficient-data feedback | STUDENT RECORDING — SAMPLED REVIEW DEC 4 |
-| Student manual DB edit | Committed chosen nightly values appear in the frontend | No database editor or changed-value comparison established by the reviewed samples | NOT YET VERIFIED |
+| Committed database edit and refreshed UI | Chosen nightly values survive commit and display in a new ZIP search | Codex changed October 10 to 5000 cents and 10 rooms, committed and reopened the DB, verified the API, and verified two browser searches including a full reload | PASS — AGENT-PERFORMED DEC 4 |
+| Chatbot rereads edited nightly data | Two-night total changes to $150, checkout excluded | New live two-request answer and trace show $50 + $100, 10/20 rooms, and 15000 cents total | PASS — LIVE DEC 4 |
 
 Evidence: [local-storage screenshot](../../docs/assignment2-part2/evidence/part2-local-storage.jpg), [mock answer](../../docs/assignment2-part2/evidence/part2-mock-answer.jpg), [rejected mock query](../../docs/assignment2-part2/evidence/part2-mock-rejected.jpg), [post-restart data](../../docs/assignment2-part2/evidence/local-after-restart.json), [actual OpenAI error](../../docs/assignment2-part2/evidence/live-model-error.json).
 
@@ -110,7 +111,7 @@ Revised approaches: OpenAI's first live request failed due to exhausted credits,
 
 ## Remaining submission requirements
 
-Live OpenRouter success and no-match checks are complete; the evidence below records the actual queries, rows, canonical nightly data, model IDs and response IDs. The assessed application commit is linked above; source and evidence are on the feature branch. The new Part Two demo URL has been supplied and sampled as documented below. The manual database-value change/check still requires evidence; do not treat temporary-database automated tests as the student's manual checkpoint. Follow the [demo checklist](../../docs/assignment2-part2/demo-checklist.md). The earlier Part One Kaltura recording does not show the new chatbot. Video playback without signing in was verified on December 4. Verify instructor access to the private repository, address the remaining manual-check evidence, finalize this report, and submit it to the separate Part Two Canvas assignment. No Canvas submission or deployment has been performed.
+Live OpenRouter success and no-match checks are complete; the evidence below records the actual queries, rows, canonical nightly data, model IDs and response IDs. The assessed application commit is linked above; source and evidence are on the feature branch. The new Part Two demo URL has been supplied and sampled as documented below. The database-value change/check is now supported by real persisted database, API, browser and live-model evidence documented below. It was agent-performed at the student's explicit request, separate from both temporary-database tests and the student's earlier video. Follow the [demo checklist](../../docs/assignment2-part2/demo-checklist.md). The earlier Part One Kaltura recording does not show the new chatbot. Video playback without signing in was verified on December 4. Verify instructor access to the private repository, review the disclosed agent-performed verification, and submit this report to the separate Part Two Canvas assignment. No Canvas submission or deployment has been performed.
 
 ## Completed live Nemotron workflow
 
@@ -147,3 +148,15 @@ The hosted player showed **01:35** duration and played while the page displayed 
 [Playback review screenshot at 00:54](../../docs/assignment2-part2/evidence/student-video-review-0054.jpg). The earlier committed live JSON traces and mock rejection tests remain separate, stronger evidence for the complete two-request backend trace and unsafe-query rejection.
 
 The sampled recording does **not establish the manual SQLite value-edit checkpoint**. In particular, it shows a $200 total with $100 nights rather than a verified committed edit to $50/10 rooms and a corresponding $150 total. This does not prove that no edit occurred elsewhere; a timestamp or short supplemental recording showing the database change, committed save, and matching frontend date/value is still needed to mark that checkpoint verified. No student database values were changed during this video review. No Canvas submission has been made.
+
+## Committed rate edit and reread — December 4, 2026
+
+The student reported that a prior attempted edit appeared to revert and then explicitly asked Codex to complete the step. The actual app database still contained 10000 cents and 20 rooms for Beacon Hill Hotel and Bistro on October 10. The existing preservation test passed. Computer control of DB Browser was unavailable, so **Codex performed the authorized edit directly with SQLite**, rather than claiming a student-performed DB Browser action.
+
+A local backup was made outside the repository. Exactly one row was updated in `backend/data/quiktrip.sqlite3`: `nightly_rate_cents=5000`, `rooms_available=10` for the saved Beacon Hill hotel and `stay_date=2026-10-10`. The transaction was committed, the connection closed, and the database reopened to verify persistence. All unrelated rows were compared and remained unchanged. The SQLite database and backup are not published.
+
+The local API returned the changed values. A fresh ZIP 02108 browser search displayed **2026-10-10: $50.00 · 10 rooms**; a full page reload followed by a repeated search displayed the same values. The subsequent live chatbot request returned a grounded October 10–12 stay with **$150 total**, based on October 10 at $50 and October 11 at $100, checkout excluded. The evidence panel contained the updated canonical nights, `query_validated=true`, and two completed model responses. The original December 2 $200 response and the student video remain accurate historical evidence from before this new edit.
+
+[Committed edit verification JSON](../../docs/assignment2-part2/evidence/agent-night-edit-verification.json) · [Refreshed local values](../../docs/assignment2-part2/evidence/committed-night-values.jpg) · [Updated $150 answer](../../docs/assignment2-part2/evidence/edited-rate-answer.jpg) · [Updated live trace](../../docs/assignment2-part2/evidence/edited-rate-live-trace.json)
+
+This establishes the functional stored-value reread and current live behavior. It does not retroactively establish that the student personally completed the separate tutorial's manual checkpoint in DB Browser. No such claim is made. No Canvas upload or submission has been performed.

@@ -1,0 +1,109 @@
+{
+  "question": "Which saved hotels in ZIP 02108 have a room from October 10 to October 12, 2026 for under $250 total?",
+  "provider": "OpenRouter",
+  "schema": "saved_hotels(hotel_id TEXT PRIMARY KEY, name TEXT nullable, address TEXT nullable, latitude REAL, longitude REAL)\nsaved_hotel_zips(hotel_id TEXT, zip TEXT) -- saved ZIP association\nsaved_zip_context(zip TEXT PRIMARY KEY, label TEXT, latitude REAL, longitude REAL)\ndemo_hotel_nights(hotel_id TEXT, stay_date TEXT YYYY-MM-DD, nightly_rate_cents INTEGER, rooms_available INTEGER)\n-- (hotel_id,stay_date) is unique; rates/rooms are SIMULATED classroom data, not real hotel inventory.",
+  "model_requests": [
+    {
+      "response_id": "gen-1796409036-mTldYy9XDJ8y8MRNv5Iq",
+      "model": "nvidia/nemotron-3.5-super-vl:free",
+      "usage": {
+        "prompt_tokens": 574,
+        "completion_tokens": 2202,
+        "total_tokens": 2776,
+        "cost": 0,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0,
+          "upstream_inference_prompt_cost": 0,
+          "upstream_inference_completions_cost": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 1868,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      }
+    },
+    {
+      "response_id": "gen-1796409063-ZD0QvD1cLNYwd4RJsICM",
+      "model": "nvidia/nemotron-3.5-super-vl:free",
+      "usage": {
+        "prompt_tokens": 1047,
+        "completion_tokens": 962,
+        "total_tokens": 2009,
+        "cost": 0,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0,
+          "upstream_inference_prompt_cost": 0,
+          "upstream_inference_completions_cost": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 688,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      }
+    }
+  ],
+  "plan": {
+    "sql": "SELECT sh.hotel_id AS hotel_id, sh.name, COUNT(DISTINCT dhn.stay_date) AS nights, MIN(dhn.rooms_available) AS min_rooms_available, SUM(dhn.nightly_rate_cents) * 1 AS total_cents\nFROM saved_hotels sh\nJOIN saved_hotel_zips shz ON sh.hotel_id = shz.hotel_id\nJOIN demo_hotel_nights dhn ON sh.hotel_id = dhn.hotel_id\nWHERE shz.zip = '02108'\n  AND dhn.stay_date >= '2026-10-10'\n  AND dhn.stay_date < '2026-10-12'\nGROUP BY sh.hotel_id, sh.name\nHAVING COUNT(DISTINCT dhn.stay_date) = 2\n   AND MIN(dhn.rooms_available) >= 1\n   AND SUM(dhn.nightly_rate_cents) * 1 < 25000\nLIMIT 30",
+    "check_in": "2026-10-10",
+    "check_out": "2026-10-12",
+    "rooms_required": 1,
+    "reason": "Querying saved hotels in ZIP 02108 for a 2-night stay (Oct 10–12, checkout excluded) under $250 total; aggregates enforce all required nights exist, minimum room availability, and total cost across rooms."
+  },
+  "query_validated": true,
+  "retrieved_rows": [
+    {
+      "hotel_id": "5188d48d3275c451c059168dcc63af2d4540f00102f901dbb731180000000092031c426561636f6e2048696c6c20486f74656c20616e642042697374726f",
+      "name": "Beacon Hill Hotel and Bistro",
+      "nights": 2,
+      "min_rooms_available": 10,
+      "total_cents": 15000
+    }
+  ],
+  "truncated": false,
+  "grounding_records": [
+    {
+      "hotel_id": "5188d48d3275c451c059168dcc63af2d4540f00102f901dbb731180000000092031c426561636f6e2048696c6c20486f74656c20616e642042697374726f",
+      "name": "Beacon Hill Hotel and Bistro",
+      "address": "Beacon Hill Hotel and Bistro, 25-29 Charles Street, Boston, MA 02114, United States of America",
+      "latitude": 42.35691497314308,
+      "longitude": -71.06965316629987,
+      "zips": [
+        "02108"
+      ],
+      "nights": [
+        {
+          "stay_date": "2026-10-10",
+          "nightly_rate_cents": 5000,
+          "rooms_available": 10
+        },
+        {
+          "stay_date": "2026-10-11",
+          "nightly_rate_cents": 10000,
+          "rooms_available": 20
+        }
+      ],
+      "check_in": "2026-10-10",
+      "check_out": "2026-10-12",
+      "rooms_required": 1,
+      "total_cost_cents": 15000,
+      "simulated_course_data": true
+    }
+  ],
+  "excluded_incomplete_or_unavailable": 0
+}
