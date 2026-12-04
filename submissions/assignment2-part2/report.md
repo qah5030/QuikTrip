@@ -1,6 +1,6 @@
 # Assignment 2 Part Two — Local Hotel Storage and SQL RAG
 
-**Status:** local storage, two-request chatbot implementation, live Nemotron success/no-match checks, and live browser verification are complete. A new Part Two screen-recorded demonstration and the student's manual database-edit checkpoint are still required. This report must not be submitted as proof of completed checks that remain pending.
+**Status:** local storage, two-request chatbot implementation, live Nemotron success/no-match checks, and live browser verification are complete. The student supplied the Part Two recording linked below; playback and sampled visual evidence were verified on December 4, 2026. The student's manual database-edit checkpoint remains unverified from the reviewed samples. This report must not be submitted as proof of completed checks that remain pending.
 
 ## Project access and configuration
 
@@ -86,7 +86,8 @@ This is SQL-based retrieval, not a vector database. The remote model cannot conn
 | Quota/offline/refusal/incomplete output | Clear failure without fabricated empty success | Transport tests pass; missing-key feedback verified in browser | Mocks plus browser configuration failure |
 | Initial live OpenAI call | Complete query → retrieval → second response | Failed before a completed model response: `credit_balance_exhausted`; student selected OpenRouter | Actual live failure, not successful RAG |
 | Live OpenRouter success / no-match | Two actual model responses and checked grounding | Success retrieved Beacon Hill and $200 for Oct 10/11; under-$1 query retrieved zero rows and returned no_matches. Both workflows completed two real Nemotron calls, each reporting zero cost | LIVE MODEL + SQLITE |
-| New Part Two recording / student manual DB edit | Accessible evidence for the new workflow | Not supplied yet | Pending student actions |
+| New Part Two recording | Accessible evidence for the new workflow | Kaltura link plays without signing in; duration 01:35. Samples show removal, API results, chatbot loading/answer, expanded evidence, and insufficient-data feedback | STUDENT RECORDING — SAMPLED REVIEW DEC 4 |
+| Student manual DB edit | Committed chosen nightly values appear in the frontend | No database editor or changed-value comparison established by the reviewed samples | NOT YET VERIFIED |
 
 Evidence: [local-storage screenshot](../../docs/assignment2-part2/evidence/part2-local-storage.jpg), [mock answer](../../docs/assignment2-part2/evidence/part2-mock-answer.jpg), [rejected mock query](../../docs/assignment2-part2/evidence/part2-mock-rejected.jpg), [post-restart data](../../docs/assignment2-part2/evidence/local-after-restart.json), [actual OpenAI error](../../docs/assignment2-part2/evidence/live-model-error.json).
 
@@ -109,7 +110,7 @@ Revised approaches: OpenAI's first live request failed due to exhausted credits,
 
 ## Remaining submission requirements
 
-Live OpenRouter success and no-match checks are complete; the evidence below records the actual queries, rows, canonical nightly data, model IDs and response IDs. The assessed application commit is linked above; source and evidence are on the feature branch. The student must perform and record the manual database-value change/check, and supply a **new Part Two** screen-recorded demo URL. Follow the [demo checklist](../../docs/assignment2-part2/demo-checklist.md). The earlier Part One Kaltura recording does not show the new chatbot. Verify instructor access to the private repository and video, finalize this report, and submit it to the separate Part Two Canvas assignment. No Canvas submission or deployment has been performed.
+Live OpenRouter success and no-match checks are complete; the evidence below records the actual queries, rows, canonical nightly data, model IDs and response IDs. The assessed application commit is linked above; source and evidence are on the feature branch. The new Part Two demo URL has been supplied and sampled as documented below. The manual database-value change/check still requires evidence; do not treat temporary-database automated tests as the student's manual checkpoint. Follow the [demo checklist](../../docs/assignment2-part2/demo-checklist.md). The earlier Part One Kaltura recording does not show the new chatbot. Video playback without signing in was verified on December 4. Verify instructor access to the private repository, address the remaining manual-check evidence, finalize this report, and submit it to the separate Part Two Canvas assignment. No Canvas submission or deployment has been performed.
 
 ## Completed live Nemotron workflow
 
@@ -124,3 +125,25 @@ Observation date: December 2, 2026. Provider: OpenRouter. Returned model in all 
 ![Live two-request answer](../../docs/assignment2-part2/evidence/part2-live-answer.jpg)
 
 The browser request's model response IDs were `gen-1796244463-VoFxGQMbqZefcqBQxyH6` and `gen-1796244475-WTsMF5AM5neVi71PfOt3`. The separate API success/no-match JSON files preserve their own distinct request IDs; these are separate real calls, not reused mock responses. Original Assignment 1 rows were compared again after live RAG and remained unchanged. Successful live tests and fixed mock rejection/failure checks are separate evidence.
+
+## Student Part Two demonstration — reviewed December 4, 2026
+
+[402 assign 2 pt 2 — Penn State Kaltura](https://psu.mediaspace.kaltura.com/media/t/1_9zq323lz)
+
+The hosted player showed **01:35** duration and played while the page displayed **Log in here**, providing evidence that the video link is viewable without the owner's signed-in session. The page identifies the upload as December 2, 2026. The observations below were made on December 4, 2026 by pausing and seeking through player controls. Audio and every intervening frame were not reviewed.
+
+| Sample time | Observed visual evidence | Scope / limitation |
+| --- | --- | --- |
+| 00:04 | QuikTrip ZIP input and initial map | App visible; precise subsequent input gesture not inferred from this frame |
+| 00:14 | “Removed from local storage, including ZIP associations and simulated nightly records” and no saved hotels remaining | UI removal feedback; database rows were not directly inspected in this recording sample |
+| 00:24 | API results for ZIP 02108, 50 hotels, map, and Add to Local controls | Live-results/source presentation visible |
+| 00:34 and 00:44 | Hotel question for October 10–12 under $250 with “Checking saved records” | Chatbot loading state visible |
+| 00:54 | Two dated $100 nightly rows, $200 simulated total, expanded evidence panel with model-request metadata | Completed answer and trace presentation; sampled panel portion does not independently establish every proposed-SQL/retrieval field |
+| 01:04 | Beacon Hill Hotel and Bistro answer card and $200 stay total while the question is edited toward under $1 | Correct shown checkout-excluded total for the unchanged $100 + $100 course records |
+| 01:14 | Under-$1 question loading | Second question is being processed |
+| 01:24 | “Insufficient local data” and an explanation that no grounding records were supplied | Honest empty/insufficient-data answer; no invented recommendation shown |
+| 01:34 | Original classroom history section and recording controls | The recording is ending; not evidence of a database restart |
+
+[Playback review screenshot at 00:54](../../docs/assignment2-part2/evidence/student-video-review-0054.jpg). The earlier committed live JSON traces and mock rejection tests remain separate, stronger evidence for the complete two-request backend trace and unsafe-query rejection.
+
+The sampled recording does **not establish the manual SQLite value-edit checkpoint**. In particular, it shows a $200 total with $100 nights rather than a verified committed edit to $50/10 rooms and a corresponding $150 total. This does not prove that no edit occurred elsewhere; a timestamp or short supplemental recording showing the database change, committed save, and matching frontend date/value is still needed to mark that checkpoint verified. No student database values were changed during this video review. No Canvas submission has been made.
