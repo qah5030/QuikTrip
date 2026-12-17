@@ -18,7 +18,13 @@ class BookingUpdate(BaseModel):
 
 @router.get('/health')
 def health():
-    return {'status': 'ok'}
+    from . import discovery as places
+    try:
+        places.api_key()
+        configured = True
+    except places.DiscoveryError:
+        configured = False
+    return {'status': 'ok', 'geoapify_configured': configured}
 
 
 @router.get('/hotels/search')
@@ -135,4 +141,13 @@ def chat_config():
     try:
         return chatbot.provider_config()
     except chatbot.ChatError as error:
+        raise HTTPException(error.status, {'code': error.code, 'message': error.message}) from None
+
+
+@router.get('/zip-location')
+def zip_location(zip: str = ''):
+    from . import zip_lookup, discovery as places
+    try:
+        return zip_lookup.lookup(zip)
+    except places.DiscoveryError as error:
         raise HTTPException(error.status, {'code': error.code, 'message': error.message}) from None

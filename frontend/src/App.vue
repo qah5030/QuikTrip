@@ -1,6 +1,7 @@
 <script setup>
 import { onMounted, ref } from 'vue'
 import Discovery from './Discovery.vue'
+import ZipLookup from './ZipLookup.vue'
 import HotelAssistant from './HotelAssistant.vue'
 
 const users = ref([])
@@ -102,6 +103,7 @@ async function search() {
 <template>
   <main>
     <h1>QuikTrip</h1>
+    <ZipLookup />
     <Discovery />
     <HotelAssistant />
     <h2>Classroom stays</h2>

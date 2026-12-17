@@ -1,0 +1,47 @@
+test_controller_contract (test_discovery.ControllerTests.test_controller_contract) ... ok
+test_invalid_feature_properties_fail_clearly (test_discovery.SearchTests.test_invalid_feature_properties_fail_clearly) ... ok
+test_invalid_input_never_calls_provider (test_discovery.SearchTests.test_invalid_input_never_calls_provider) ... ok
+test_leading_zero_and_exact_request (test_discovery.SearchTests.test_leading_zero_and_exact_request) ... ok
+test_limit_disclosure (test_discovery.SearchTests.test_limit_disclosure) ... ok
+test_malformed_payload_is_failure (test_discovery.SearchTests.test_malformed_payload_is_failure) ... ok
+test_mismatched_country_zip_or_type_never_queries_places (test_discovery.SearchTests.test_mismatched_country_zip_or_type_never_queries_places) ... ok
+test_missing_fields_dedup_and_unusable_points (test_discovery.SearchTests.test_missing_fields_dedup_and_unusable_points) ... ok
+test_provider_failures_are_never_empty_successes (test_discovery.SearchTests.test_provider_failures_are_never_empty_successes) ... ok
+test_unresolved_and_successfully_empty_are_distinct (test_discovery.SearchTests.test_unresolved_and_successfully_empty_are_distinct) ... ok
+test_additive_migration_and_process_restart (test_local_and_chat.LocalAndChatTests.test_additive_migration_and_process_restart) ... ok
+test_checkout_excluded_and_multiple_room_total (test_local_and_chat.LocalAndChatTests.test_checkout_excluded_and_multiple_room_total) ... ok
+test_disallowed_sql_cannot_mutate_or_read_original_tables (test_local_and_chat.LocalAndChatTests.test_disallowed_sql_cannot_mutate_or_read_original_tables) ... ok
+test_duplicate_preserves_edited_rates_and_snapshot (test_local_and_chat.LocalAndChatTests.test_duplicate_preserves_edited_rates_and_snapshot) ... ok
+test_empty_invalid_and_outside_radius (test_local_and_chat.LocalAndChatTests.test_empty_invalid_and_outside_radius) ... ok
+test_foreign_key_integer_and_nonnegative_constraints (test_local_and_chat.LocalAndChatTests.test_foreign_key_integer_and_nonnegative_constraints) ... ok
+test_grouped_select (test_local_and_chat.LocalAndChatTests.test_grouped_select) ... ok
+test_invalid_dates_rejected (test_local_and_chat.LocalAndChatTests.test_invalid_dates_rejected) ... ok
+test_malicious_model_query_stops_before_second_call (test_local_and_chat.LocalAndChatTests.test_malicious_model_query_stops_before_second_call) ... ok
+test_missing_or_unavailable_nights_excluded (test_local_and_chat.LocalAndChatTests.test_missing_or_unavailable_nights_excluded) ... ok
+test_no_matches_still_uses_second_model_request (test_local_and_chat.LocalAndChatTests.test_no_matches_still_uses_second_model_request) ... ok
+test_remove_cascades_and_preserves_other_records (test_local_and_chat.LocalAndChatTests.test_remove_cascades_and_preserves_other_records) ... ok
+test_two_requests_ground_second_request (test_local_and_chat.LocalAndChatTests.test_two_requests_ground_second_request) ... ok
+test_unknown_recommendation_rejected (test_local_and_chat.LocalAndChatTests.test_unknown_recommendation_rejected) ... ok
+test_billing_quota_distinct_from_temporary_rate_limit (test_local_and_chat.ModelTransportTests.test_billing_quota_distinct_from_temporary_rate_limit) ... ok
+test_missing_key_is_explicit (test_local_and_chat.ModelTransportTests.test_missing_key_is_explicit) ... ok
+test_openrouter_cannot_silently_use_paid_model (test_local_and_chat.ModelTransportTests.test_openrouter_cannot_silently_use_paid_model) ... ok
+test_openrouter_free_model_body_and_separate_key (test_local_and_chat.ModelTransportTests.test_openrouter_free_model_body_and_separate_key) ... ok
+test_rate_limit_offline_and_refusal_are_failures (test_local_and_chat.ModelTransportTests.test_rate_limit_offline_and_refusal_are_failures) ... ok
+test_crud_and_process_restart (test_models.PersistenceTests.test_crud_and_process_restart) ... ok
+test_failed_seed_rolls_back (test_models.PersistenceTests.test_failed_seed_rolls_back) ... ok
+test_growth_beyond_seed_count (test_models.PersistenceTests.test_growth_beyond_seed_count) ... ok
+test_records_added_after_seeding (test_models.PersistenceTests.test_records_added_after_seeding) ... ok
+test_references_and_missing_records (test_models.PersistenceTests.test_references_and_missing_records) ... ok
+test_seed_matches_csvs (test_models.PersistenceTests.test_seed_matches_csvs) ... ok
+test_blank (test_search.SearchTests.test_blank) ... ok
+test_no_match (test_search.SearchTests.test_no_match) ... ok
+test_partial_case_insensitive_and_trimmed (test_search.SearchTests.test_partial_case_insensitive_and_trimmed) ... ok
+test_supplied_searches (test_search.SearchTests.test_supplied_searches) ... ok
+test_rejects_invalid_input_without_provider_call (test_zip_lookup.ZipLookupTests.test_rejects_invalid_input_without_provider_call) ... ok
+test_reports_no_exact_match (test_zip_lookup.ZipLookupTests.test_reports_no_exact_match) ... ok
+test_requires_exact_us_postcode_and_preserves_leading_zero (test_zip_lookup.ZipLookupTests.test_requires_exact_us_postcode_and_preserves_leading_zero) ... ok
+
+----------------------------------------------------------------------
+Ran 42 tests in 0.413s
+
+OK

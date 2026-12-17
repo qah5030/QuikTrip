@@ -1,0 +1,10 @@
+{
+  "http_status": 200,
+  "result": {
+    "provider": "Geoapify",
+    "zip": "16802",
+    "location": "State College, PA 16802, United States of America",
+    "latitude": 40.803167822,
+    "longitude": -77.861384958
+  }
+}

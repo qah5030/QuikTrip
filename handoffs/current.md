@@ -13,3 +13,5 @@ Last read-only SQLite corroboration: 8 hotels, 12 trips, 6 users, 8 bookings; al
 Last recorded Part 2 services: backend http://127.0.0.1:8000 (session 83346), frontend http://localhost:5173/ (session 99973). Present running state not rechecked during wording review. Backend command from backend/: .venv/bin/python -m uvicorn app.main:app --reload --host 127.0.0.1 --port 8000; frontend from frontend/: npm run dev. Stop corresponding terminals with Ctrl+C.
 
 Next: commit/push the documentation correction, verify instructor access to all evidence links, review report.md, and upload it to the Part 2 submission. Instructor access and Canvas submission are not verified. Disclose checkpoint/branch workflow limitations. No migration, authentication, pagination, or administration UI is provided.
+
+December 16 update: completed remaining graded public-API activity and agent-operated hotel-storage evidence in docs/class-activities. Cumulative 42 backend tests and build passed. Simulated Beacon Hill October 10 night now 6000 cents/11 rooms. API/backend credential file is ignored. Source reports prepared, no Canvas upload claimed.

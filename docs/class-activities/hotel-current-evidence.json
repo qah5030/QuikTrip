@@ -1,0 +1,60 @@
+{
+  "schema": {
+    "metadata": "CREATE TABLE metadata (key TEXT PRIMARY KEY, value TEXT NOT NULL)",
+    "hotels": "CREATE TABLE hotels (\n                hotel_id TEXT PRIMARY KEY, hotel_name TEXT NOT NULL, city TEXT NOT NULL,\n                state TEXT NOT NULL, nightly_rate_usd TEXT NOT NULL)",
+    "trips": "CREATE TABLE trips (\n                trip_id TEXT PRIMARY KEY, hotel_id TEXT NOT NULL REFERENCES hotels(hotel_id),\n                trip_name TEXT NOT NULL, check_in TEXT NOT NULL, check_out TEXT NOT NULL)",
+    "users": "CREATE TABLE users (user_id TEXT PRIMARY KEY, display_name TEXT NOT NULL)",
+    "bookings": "CREATE TABLE bookings (\n                booking_id TEXT PRIMARY KEY, user_id TEXT NOT NULL REFERENCES users(user_id),\n                trip_id TEXT NOT NULL REFERENCES trips(trip_id), booked_on TEXT NOT NULL,\n                status TEXT NOT NULL CHECK (status IN ('confirmed', 'cancelled')))",
+    "saved_hotels": "CREATE TABLE saved_hotels (\n            hotel_id TEXT PRIMARY KEY, name TEXT, address TEXT,\n            latitude REAL NOT NULL CHECK(latitude BETWEEN -90 AND 90),\n            longitude REAL NOT NULL CHECK(longitude BETWEEN -180 AND 180))",
+    "saved_zip_context": "CREATE TABLE saved_zip_context (\n            zip TEXT PRIMARY KEY, label TEXT NOT NULL,\n            latitude REAL NOT NULL CHECK(latitude BETWEEN -90 AND 90),\n            longitude REAL NOT NULL CHECK(longitude BETWEEN -180 AND 180))",
+    "saved_hotel_zips": "CREATE TABLE saved_hotel_zips (\n            hotel_id TEXT NOT NULL REFERENCES saved_hotels(hotel_id) ON DELETE CASCADE,\n            zip TEXT NOT NULL REFERENCES saved_zip_context(zip) ON DELETE CASCADE,\n            PRIMARY KEY(hotel_id, zip))",
+    "demo_hotel_nights": "CREATE TABLE demo_hotel_nights (\n            hotel_id TEXT NOT NULL REFERENCES saved_hotels(hotel_id) ON DELETE CASCADE,\n            stay_date TEXT NOT NULL CHECK(length(stay_date)=10 AND date(stay_date)=stay_date),\n            nightly_rate_cents INTEGER NOT NULL DEFAULT 10000\n                CHECK(typeof(nightly_rate_cents)='integer' AND nightly_rate_cents >= 0),\n            rooms_available INTEGER NOT NULL DEFAULT 20\n                CHECK(typeof(rooms_available)='integer' AND rooms_available >= 0),\n            PRIMARY KEY(hotel_id,stay_date))"
+  },
+  "counts": {
+    "hotels": 8,
+    "trips": 12,
+    "users": 6,
+    "bookings": 8,
+    "saved_hotels": 1,
+    "saved_hotel_zips": 1,
+    "demo_hotel_nights": 5
+  },
+  "edited_nights": [
+    {
+      "name": "Beacon Hill Hotel and Bistro",
+      "hotel_id": "5188d48d3275c451c059168dcc63af2d4540f00102f901dbb731180000000092031c426561636f6e2048696c6c20486f74656c20616e642042697374726f",
+      "stay_date": "2026-10-10",
+      "nightly_rate_cents": 6000,
+      "rooms_available": 11
+    },
+    {
+      "name": "Beacon Hill Hotel and Bistro",
+      "hotel_id": "5188d48d3275c451c059168dcc63af2d4540f00102f901dbb731180000000092031c426561636f6e2048696c6c20486f74656c20616e642042697374726f",
+      "stay_date": "2026-10-11",
+      "nightly_rate_cents": 10000,
+      "rooms_available": 20
+    },
+    {
+      "name": "Beacon Hill Hotel and Bistro",
+      "hotel_id": "5188d48d3275c451c059168dcc63af2d4540f00102f901dbb731180000000092031c426561636f6e2048696c6c20486f74656c20616e642042697374726f",
+      "stay_date": "2026-10-12",
+      "nightly_rate_cents": 10000,
+      "rooms_available": 20
+    },
+    {
+      "name": "Beacon Hill Hotel and Bistro",
+      "hotel_id": "5188d48d3275c451c059168dcc63af2d4540f00102f901dbb731180000000092031c426561636f6e2048696c6c20486f74656c20616e642042697374726f",
+      "stay_date": "2026-10-13",
+      "nightly_rate_cents": 10000,
+      "rooms_available": 20
+    },
+    {
+      "name": "Beacon Hill Hotel and Bistro",
+      "hotel_id": "5188d48d3275c451c059168dcc63af2d4540f00102f901dbb731180000000092031c426561636f6e2048696c6c20486f74656c20616e642042697374726f",
+      "stay_date": "2026-10-14",
+      "nightly_rate_cents": 10000,
+      "rooms_available": 20
+    }
+  ],
+  "canopy_remaining": 0
+}
